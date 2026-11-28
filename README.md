@@ -10,7 +10,7 @@ A collection of retro console ROM hacks, patches (`.bps` / `.ips`), build script
 
 | Patch | System | Folder | Formats | Official Page |
 | :--- | :--- | :--- | :--- | :--- |
-| **Rampage: World Tour Unleashed 64 v1.0** | Nintendo 64 | [`rampage-world-tour-n64/`](rampage-world-tour-n64/) | `.bps` | *Ready for Release* |
+| **Rampage: World Tour Unleashed 64 v1.0** | Nintendo 64 | [`rampage-n64-unleashed/`](rampage-n64-unleashed/) | `.bps` | *Ready for Release* |
 | **Godzilla: Domination! DX v1.0** | Game Boy Advance | [`godzilla-domination-dx/`](godzilla-domination-dx/) | `.bps` | *Ready for Release* |
 | **Tails Pocket Adventure v3.4** | Neo Geo Pocket Color | [`tails-pocket-adventure/`](tails-pocket-adventure/) | `.bps` | [ROMhacking.net](https://www.romhacking.net/hacks/10425/) |
 | **Rampage - World Tour Unleashed** | Game Boy Color | [`rampage-world-tour-unleashed/`](rampage-world-tour-unleashed/) | `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10378/) |
@@ -22,7 +22,7 @@ A collection of retro console ROM hacks, patches (`.bps` / `.ips`), build script
 
 | Title Screen (`UNLEASHED`) | Secret Stage (`UNDERWORLD`) — Cobalt George + Cobalt HUD |
 | :---: | :---: |
-| ![Rampage World Tour Unleashed 64 Title Screen](rampage-world-tour-n64/screenshots/title_screen.png) | ![Cobalt George in Underworld](rampage-world-tour-n64/screenshots/secret_level_cobalt_george.png) |
+| ![Rampage World Tour Unleashed 64 Title Screen](rampage-n64-unleashed/screenshots/title_screen.png) | ![Cobalt George in Underworld](rampage-n64-unleashed/screenshots/secret_level_cobalt_george.png) |
 
 ## Featured Screenshots — Godzilla: Domination! DX v1.0
 

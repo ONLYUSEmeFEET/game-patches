@@ -61,7 +61,7 @@ Press **Up / Down** on Monster Select to cycle through **9 colors** per monster 
 
 ## Patching Instructions & Verified Checksums
 
-Apply **`Rampage - World Tour Unleashed 64.bps`** to a clean USA big-endian (`.z64`) ROM using **[Floating IPS (Flips)](https://www.romhacking.net/utilities/1040/)** or **[RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/)**.
+Apply **`Rampage - World Tour Unleashed 64 v1.0.bps`** to a clean USA big-endian (`.z64`) ROM using **[Floating IPS (Flips)](https://www.romhacking.net/utilities/1040/)** or **[RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/)**.
 
 - **Clean Source ROM**: `Rampage - World Tour (USA).z64` (No-Intro, big-endian `.z64`)
   - Size: `12,582,912` bytes (12 MB)
@@ -74,7 +74,7 @@ Apply **`Rampage - World Tour Unleashed 64.bps`** to a clean USA big-endian (`.z
   - MD5: `6e8b9481966c10759697f8dabab4d169`
   - SHA-1: `37929a8e75841a6b089b2204c57816e49bd574de`
   - N64 CIC-6102 Header CRC1 / CRC2: `4DFFF61E` / `63070A5E`
-- **BPS Patch**: [`Rampage - World Tour Unleashed 64.bps`](Rampage%20-%20World%20Tour%20Unleashed%2064.bps)
+- **BPS Patch**: [`Rampage - World Tour Unleashed 64 v1.0.bps`](Rampage%20-%20World%20Tour%20Unleashed%2064%20v1.0.bps)
   - Size: `13,501` bytes
   - Patch CRC32: `2144DF1C` (round-trip verified)
 

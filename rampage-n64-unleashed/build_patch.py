@@ -36,7 +36,7 @@ from src.palette_data import emit_palette_routines
 
 CLEAN_ROM_PATH = REPO_ROOT / "roms" / "Rampage - World Tour (USA).z64"
 OUT_ROM_PATH = REPO_ROOT / "roms" / "Rampage - World Tour Unleashed 64.z64"
-OUT_BPS_PATH = PROJECT_DIR / "Rampage - World Tour Unleashed 64.bps"
+OUT_BPS_PATH = PROJECT_DIR / "Rampage - World Tour Unleashed 64 v1.0.bps"
 ALLOWED_RANGES_PATH = PROJECT_DIR / "allowed_ranges.json"
 
 
