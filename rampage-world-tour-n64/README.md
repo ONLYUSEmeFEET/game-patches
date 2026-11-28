@@ -45,17 +45,17 @@ Press **Up / Down** on Monster Select to cycle through **9 colors** per monster 
 
 ## Screenshots
 
-| Title Screen (`UNLEASHED`) | Main Menu (Max Volume + `SAVE / LOAD` & `UNLEASHED`) |
+| Title Screen (`UNLEASHED`) | Secret Level (`UNDERWORLD`) — Cobalt George + Cobalt HUD Bar |
 | :---: | :---: |
-| ![Title Screen](screenshots/title_screen.png) | ![Main Menu](screenshots/main_menu.png) |
+| ![Title Screen](screenshots/title_screen.png) | ![Cobalt George in Underworld](screenshots/secret_level_cobalt_george.png) |
 
 | Unleashed Options Menu | Save / Load Menu (`AUTO SAVE ENABLED`) |
 | :---: | :---: |
 | ![Unleashed Menu](screenshots/unleashed_menu.png) | ![Save Load Menu](screenshots/saveload_menu.png) |
 
-| Monster Select — Cobalt Ape | Secret Level (`UNDERWORLD`) — Cobalt George + Cobalt HUD Bar |
-| :---: | :---: |
-| ![Cobalt George](screenshots/select_cobalt_george.png) | ![Cobalt George in Underworld](screenshots/secret_level_cobalt_george.png) |
+| Monster Select — Cobalt Ape |
+| :---: |
+| ![Cobalt George](screenshots/select_cobalt_george.png) |
 
 ---
 
