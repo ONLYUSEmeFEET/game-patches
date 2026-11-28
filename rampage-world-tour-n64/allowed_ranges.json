@@ -1,0 +1,196 @@
+{
+  "ranges": [
+    {
+      "start": "0x000010",
+      "end": "0x000017",
+      "label": "n64_header_crc1_crc2",
+      "kind": "header"
+    },
+    {
+      "start": "0x000034",
+      "end": "0x000037",
+      "label": "n64_homebrew_controllers_header",
+      "kind": "header"
+    },
+    {
+      "start": "0x00003C",
+      "end": "0x00003F",
+      "label": "n64_homebrew_sram_header",
+      "kind": "header"
+    },
+    {
+      "start": "0x002FB0",
+      "end": "0x002FEB",
+      "label": "boot_defaults_vol_and_autosave",
+      "kind": "hook"
+    },
+    {
+      "start": "0x0127F8",
+      "end": "0x0127FF",
+      "label": "hook_title_draw_unleashed",
+      "kind": "hook"
+    },
+    {
+      "start": "0x0138C8",
+      "end": "0x0138CF",
+      "label": "hook_main_menu_draw_7items",
+      "kind": "hook"
+    },
+    {
+      "start": "0x013AB0",
+      "end": "0x013AB7",
+      "label": "hook_main_menu_cleanup_7items",
+      "kind": "hook"
+    },
+    {
+      "start": "0x015778",
+      "end": "0x01577F",
+      "label": "hook_menu_state_dispatch",
+      "kind": "hook"
+    },
+    {
+      "start": "0x016ED0",
+      "end": "0x016F4F",
+      "label": "hook_cpak_load_and_boot_trampoline",
+      "kind": "hook"
+    },
+    {
+      "start": "0x017354",
+      "end": "0x01735B",
+      "label": "hook_cpak_save_to_sram",
+      "kind": "hook"
+    },
+    {
+      "start": "0x018468",
+      "end": "0x01846B",
+      "label": "hook_skip_autosave_rumble_msg",
+      "kind": "hook"
+    },
+    {
+      "start": "0x031810",
+      "end": "0x031817",
+      "label": "hook_hud_bar_color1",
+      "kind": "hook"
+    },
+    {
+      "start": "0x031888",
+      "end": "0x03188F",
+      "label": "hook_hud_bar_color2",
+      "kind": "hook"
+    },
+    {
+      "start": "0x03900C",
+      "end": "0x03900F",
+      "label": "hook_skip_day1_rumble_msg",
+      "kind": "hook"
+    },
+    {
+      "start": "0x039C58",
+      "end": "0x039C5F",
+      "label": "hook_city_start_dmg_reset",
+      "kind": "hook"
+    },
+    {
+      "start": "0x049B98",
+      "end": "0x049B9F",
+      "label": "hook_pvp_ground_friendly_fire",
+      "kind": "hook"
+    },
+    {
+      "start": "0x04A52C",
+      "end": "0x04A533",
+      "label": "hook_pvp_air_friendly_fire",
+      "kind": "hook"
+    },
+    {
+      "start": "0x04C3C8",
+      "end": "0x04C3CF",
+      "label": "hook_damage_scaling_curve",
+      "kind": "hook"
+    },
+    {
+      "start": "0x04D230",
+      "end": "0x04D237",
+      "label": "hook_pvp_stomp_friendly_fire",
+      "kind": "hook"
+    },
+    {
+      "start": "0x0563F4",
+      "end": "0x0563FB",
+      "label": "hook_pvp_projectile_friendly_fire",
+      "kind": "hook"
+    },
+    {
+      "start": "0x058AE8",
+      "end": "0x058AEF",
+      "label": "hook_pvp_grab_eat_friendly_fire",
+      "kind": "hook"
+    },
+    {
+      "start": "0x05A2D4",
+      "end": "0x05A2DB",
+      "label": "hook_pvp_special_friendly_fire",
+      "kind": "hook"
+    },
+    {
+      "start": "0x06237C",
+      "end": "0x062383",
+      "label": "hook_boot_load_payload",
+      "kind": "hook"
+    },
+    {
+      "start": "0x062438",
+      "end": "0x06243B",
+      "label": "hook_skip_boot_warning_init",
+      "kind": "hook"
+    },
+    {
+      "start": "0x062440",
+      "end": "0x062443",
+      "label": "hook_skip_boot_warning_loop",
+      "kind": "hook"
+    },
+    {
+      "start": "0x062488",
+      "end": "0x06248F",
+      "label": "hook_boot_autoload_sram",
+      "kind": "hook"
+    },
+    {
+      "start": "0x065960",
+      "end": "0x065963",
+      "label": "hook_init_heap_reserve_cave",
+      "kind": "hook"
+    },
+    {
+      "start": "0x069228",
+      "end": "0x06922B",
+      "label": "hook_monster_color_wrap_underflow",
+      "kind": "hook"
+    },
+    {
+      "start": "0x069230",
+      "end": "0x069233",
+      "label": "hook_monster_color_wrap_overflow",
+      "kind": "hook"
+    },
+    {
+      "start": "0x06934C",
+      "end": "0x069353",
+      "label": "hook_monster_palette_lookup",
+      "kind": "hook"
+    },
+    {
+      "start": "0x0B0652",
+      "end": "0x0B07FF",
+      "label": "save_menu_shift_up_one_row",
+      "kind": "data"
+    },
+    {
+      "start": "0xBC8000",
+      "end": "0xBCBFFF",
+      "label": "cave_rom_payload",
+      "kind": "cave"
+    }
+  ]
+}
