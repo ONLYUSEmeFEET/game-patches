@@ -12,6 +12,7 @@ A collection of retro console ROM hacks, patches (`.bps` / `.ips`), build script
 | :--- | :--- | :--- | :--- | :--- |
 | **Rampage: World Tour Unleashed 64 v1.1** | Nintendo 64 | [`rampage-n64-unleashed/`](rampage-n64-unleashed/) | `.bps` | *Ready for Release* |
 | **Godzilla: Domination! DX v1.0** | Game Boy Advance | [`godzilla-domination-dx/`](godzilla-domination-dx/) | `.bps` | *Ready for Release* |
+| **Gojira: Kaijuu Dairantou Advance (English) v1.0** | Game Boy Advance | [`gojira-advance-en/`](gojira-advance-en/) | `.bps` | *Ready for Release* |
 | **Tails Pocket Adventure v3.4** | Neo Geo Pocket Color | [`tails-pocket-adventure/`](tails-pocket-adventure/) | `.bps` | [ROMhacking.net](https://www.romhacking.net/hacks/10425/) |
 | **Rampage - World Tour Unleashed** | Game Boy Color | [`rampage-world-tour-unleashed/`](rampage-world-tour-unleashed/) | `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10378/) |
 | **Castlevania: Symphony of the Night Reborn v0.2** | Tiger Game.Com | [`castlevania-sotn-reborn/`](castlevania-sotn-reborn/) | `.bps`, `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10396/) |

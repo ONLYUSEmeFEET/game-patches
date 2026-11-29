@@ -1,0 +1,19 @@
+{
+  "expected_rom_size": 4194304,
+  "ranges": [
+    { "start": "0x0036D4", "end": "0x0036D7", "note": "Text table slot-0 pointer (lang switch)" },
+    { "start": "0x006ABC", "end": "0x006ABF", "note": "Text table slot-0 pointer (game init)" },
+    { "start": "0x006F64", "end": "0x006F67", "note": "Text table slot-0 pointer (menu A)" },
+    { "start": "0x008274", "end": "0x008277", "note": "Text table slot-0 pointer (menu B)" },
+    { "start": "0x00C920", "end": "0x00C923", "note": "Text table slot-0 pointer (menu C)" },
+    { "start": "0x0334B8", "end": "0x033517", "note": "Battle HUD monster name tile table (USA + KIRYU)" },
+    { "start": "0x111A7C", "end": "0x111A7F", "note": "Archive ptr JPN[25] Battle HUD tileset" },
+    { "start": "0x111BE4", "end": "0x111BE7", "note": "Archive ptr JPN[115] UI sprite" },
+    { "start": "0x111D70", "end": "0x111D7B", "note": "Archive ptrs JPN[214..216] HUD banners, stat bars, 3P/4P VS names" },
+    { "start": "0x111D84", "end": "0x111DAF", "note": "Archive ptrs JPN[219..229] English UI sprites, pills & big nameplates" },
+    { "start": "0x111DB8", "end": "0x111DCB", "note": "Archive ptrs JPN[232..236] UI, stage names, headers, UI, title logo" },
+    { "start": "0x111DD0", "end": "0x111DDF", "note": "Archive ptrs JPN[238..241] Licensed, Press Start, custom names, Rage Attacks" },
+    { "start": "0x112030", "end": "0x112037", "note": "Archive ptrs JPN[390..391] Press Start & Licensed intro" },
+    { "start": "0x3D2D00", "end": "0x3FFFFF", "note": "Unused trailing zero-padding cave (English text + 27 UI packs)" }
+  ]
+}
