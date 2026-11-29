@@ -36,7 +36,7 @@ from src.palette_data import emit_palette_routines
 
 CLEAN_ROM_PATH = REPO_ROOT / "roms" / "Rampage - World Tour (USA).z64"
 OUT_ROM_PATH = REPO_ROOT / "roms" / "Rampage - World Tour Unleashed 64.z64"
-OUT_BPS_PATH = PROJECT_DIR / "Rampage - World Tour Unleashed 64 v1.0.bps"
+OUT_BPS_PATH = PROJECT_DIR / "Rampage - World Tour Unleashed 64 v1.1.bps"
 ALLOWED_RANGES_PATH = PROJECT_DIR / "allowed_ranges.json"
 
 
@@ -104,15 +104,18 @@ def build() -> None:
     )
 
     print(
-        f"Assembled Specs 1-5 cave: {len(cave_bytes)} / {S.ROM_CAVE_SIZE} bytes "
+        f"Assembled Specs 1-6 cave: {len(cave_bytes)} / {S.ROM_CAVE_SIZE} bytes "
         f"({len(cave_bytes) * 100.0 / S.ROM_CAVE_SIZE:.1f}%)"
     )
     for name in (
         "Sram_Load", "Sram_Save", "Sram_Dma", "Cave_BootInitAndAutoLoad",
         "Cave_AutoSaveOptionsIfEnabled", "g_sram_pi_handle",
         "Cave_DrawMainItems", "Cave_CleanupMainItems", "Cave_TitleDrawUnleashed",
+        "Cave_CtrlConfigExitAutoSave",
         "Cave_MenuStateDispatch", "Cave_MainMenuState0", "Cave_UnleashedEnter",
-        "Cave_UnleashedLoop", "Cave_UnleashedExit", "Cave_ApplyCitySelect",
+        "Cave_UnleashedLoop", "Cave_UnleashedExit",
+        "Cave_EraseHighScores", "Cave_HighScoresEnter", "Cave_HighScoresLoop",
+        "Cave_HighScoresExit", "Cave_ApplyCitySelect",
         "g_main_menu_7",
         "Cave_DamageScalingCurve", "Cave_CityStartDmgReset",
         "Cave_PvpGround", "Cave_PvpAir", "Cave_PvpStomp",
@@ -324,6 +327,22 @@ def build() -> None:
         bytes.fromhex("0C 00 08 EC 00 00 00 00"),
         _assemble_single(0x80061888, lambda a: (a.jal(labels["Cave_BootInitAndAutoLoad"]), a.nop())),
         label="hook_boot_autoload_sram",
+    )
+
+    # === Spec 6 Hooks (S6-H1, S6-H2) ===
+    assert_and_patch(
+        rom,
+        0x0150AC,
+        bytes.fromhex("0C 00 4B F0"),
+        _assemble_single(0x800144AC, lambda a: a.jal(labels["Cave_CtrlConfigExitAutoSave"])),
+        label="hook_ctrl_config_exit_autosave",
+    )
+    assert_and_patch(
+        rom,
+        0x038B6C,
+        bytes.fromhex("24 0E 00 05"),
+        bytes.fromhex("24 0E 00 78"),
+        label="hook_restore_game_city_intro_timer",
     )
 
     # === N64 Advanced Homebrew Header & CIC-6102 CRC1/CRC2 ===

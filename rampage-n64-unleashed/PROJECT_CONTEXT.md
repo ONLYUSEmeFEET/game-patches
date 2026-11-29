@@ -155,7 +155,16 @@ Verified from `ramMain` (`CPU 0x80000400` / `ROM 0x001000`), `init_heap` (`CPU 0
   - `S4-H5a/b` (`0x80068628` / `ROM 0x069228`, `0x80068630` / `ROM 0x069230` in `FUN_80068604`) expand Monster Select Up/Down wrap from `0..3` -> `0..8`.
   - `S4-H6` (`0x8006874C` / `ROM 0x06934C` -> `Cave_GetMonsterPalette`) serves 15 deterministic 512-byte RGBA5551 themed palettes (**Toxic**, **Shadow**, **Arctic**, **Crimson**, **Golden** × George/Lizzie/Ralph) at `g_custom_monster_pals` (`0x803F1A50`, generated from clean ROM `0x0FFCC0..0x100EBF`, preserving invariant eye/teeth/claw indices including George's amber eyes at idx 9).
   - `S4-H7` (`0x80030C10` / `ROM 0x031810` -> `Cave_HudBarColor1`) and `S4-H8` (`0x80030C88` / `ROM 0x031888` -> `Cave_HudBarColor2`) serve matching RGB555 HUD health-bar fill & border colors (`g_hud_bar_fill_custom` / `g_hud_bar_border_custom`) for all 15 custom palettes (`4..8`) while keeping vanilla tables (`0x8007B6F8` / `0x8007B710`) for `0..3`.
-- **Current Build Checksums (Specs 1–5):** Output ROM `CRC32=9A61772E`, CIC-6102 `4DFFF61E / 63070A5E`, BPS Patch `13,501 B` (`CRC32=2144DF1C`).
+- **Current Build Checksums (Specs 1–6 / v1.1):** Output ROM `CRC32=65FF9D53` (`MD5=CAD55DB47734433F879E6CB3569F1264`, `SHA1=697655BF1832A33F7E815EEDB2CFB92EE71BA79E`), CIC-6102 `4DE0F78E / 1D2AE47F`, BPS Patch `15,011 B` (`Rampage - World Tour Unleashed 64 v1.1.bps`, `Patch CRC32=2144DF1C`, round-trip OK; `v1.0.bps` archived in `archived/`).
+
+### Spec 6 v1.1 QoL & High Scores Menu (Verified & Implemented)
+- **Controller Config Auto-Save (`S6-H1` @ `0x800144AC` / `ROM 0x0150AC` -> `Cave_CtrlConfigExitAutoSave`):** Hooks `FUN_800143e8` (Menu State 4) to call `Cave_AutoSaveOptionsIfEnabled` after `FN_MENU_SET_BANNER(0)`, persisting all 3 players' button configs (`0x80085BF0..0x80085C4F`) whenever `AUTO SAVE == ENABLED`.
+- **Restore Save QoL (`S6-H2` @ `0x80037F6C` / `ROM 0x038B6C` + `Sram_Load`):**
+  - Patches `uRam800bfe8e` from `0x05` (5 frames) to `0x78` (120 frames, matching New Game in `FUN_800382b4`) so `RESTORE GAME` displays the City Name intro screen cleanly.
+  - Inside `Sram_Load` after `CPak_UnpackSaveGame(0, 0)` succeeds, zeroes every player's score (`player + 0x24 = 0`) and restores every active player's health (`player + 0x04 = 0x00640000`).
+- **6-Row Unleashed Submenu (`UNLEASHED_NUM_ROWS = 6`, `Y = 79, 99, 119, 139, 159, 179`):**
+  - Added Row 3 **`VIEW HIGH SCORES`** (`STATE_HS_ENTER/LOOP/EXIT = 13/14/15`): renders official George / Lizzie / Ralph Top Five screens (`FUN_80011f58`), cycling with Left/Right/A and restoring Unleashed Menu cleanly on B (`FUN_80039d8c` + `FUN_800152e0` + `FUN_80015130`).
+  - Added Row 4 **`RESET SCORES`** (`X=290` centered status `""` -> `CONFIRM?` -> `ERASED!`): 2-press confirmed reset copying the 180-byte vanilla Midway default High Scores table (`g_default_high_scores`, clean ROM `0x07E260..0x07E313`) into `0x8007D660` and saving to SRAM (`Sram_Save(0, 0)`).
 
 ### Spec 5 Title Branding, Rumble Pak Removal, Damage Scaling & Media-Inspired Palettes (Verified & Implemented)
 - **Title Screen Branding (`S5-H1` @ `0x80011BF8` / `ROM 0x0127F8` -> `Cave_TitleDrawUnleashed`):** Moved `"UNLEASHED"` off the Main Menu onto the Title Screen (`FUN_80011b80`), centered at `(200, 92)` in solid non-blinking yellow (`COLOR_UNSEL = 0x0053`, `obj_id = 0x0000` for automatic Title Screen teardown).

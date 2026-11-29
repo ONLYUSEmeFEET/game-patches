@@ -118,6 +118,23 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.nop()
 
     # =========================================================================
+    # Spec 6 Hook S6-H1 target: Cave_CtrlConfigExitAutoSave
+    #   Called via `jal` from FUN_800143e8 @ 0x800144AC ($a0 = 0 set in delay slot).
+    #   Calls displaced FN_MENU_SET_BANNER(0), then auto-saves options/controls if enabled.
+    # =========================================================================
+    a.align(16)
+    a.label("Cave_CtrlConfigExitAutoSave")
+    a.addiu("$sp", "$sp", -0x18)
+    a.sw("$ra", 0x14, "$sp")
+    a.jal(S.FN_MENU_SET_BANNER)
+    a.nop()
+    a.jal("Cave_AutoSaveOptionsIfEnabled")
+    a.nop()
+    a.lw("$ra", 0x14, "$sp")
+    a.jr("$ra")
+    a.addiu("$sp", "$sp", 0x18)
+
+    # =========================================================================
     # Hook 3 target: Cave_MenuStateDispatch
     #   Entered via `j` from Menu_StateDispatch @ 0x80014B78.
     #   CRITICAL: FUN_80014A6C saves ZERO $s* regs and keeps $a0 live for State 5!
@@ -152,6 +169,18 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.beq("$t4", "$at", "disp_state_12")
     a.nop()
 
+    a.addiu("$at", "$zero", S.STATE_HS_ENTER)
+    a.beq("$t4", "$at", "disp_state_13")
+    a.nop()
+
+    a.addiu("$at", "$zero", S.STATE_HS_LOOP)
+    a.beq("$t4", "$at", "disp_state_14")
+    a.nop()
+
+    a.addiu("$at", "$zero", S.STATE_HS_EXIT)
+    a.beq("$t4", "$at", "disp_state_15")
+    a.nop()
+
     a.j(S.FN_MENU_TICK_EPILOGUE)
     a.nop()
 
@@ -183,6 +212,24 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
 
     a.label("disp_state_12")
     a.jal("Cave_UnleashedExit")
+    a.nop()
+    a.j(S.FN_MENU_TICK_EPILOGUE)
+    a.nop()
+
+    a.label("disp_state_13")
+    a.jal("Cave_HighScoresEnter")
+    a.nop()
+    a.j(S.FN_MENU_TICK_EPILOGUE)
+    a.nop()
+
+    a.label("disp_state_14")
+    a.jal("Cave_HighScoresLoop")
+    a.nop()
+    a.j(S.FN_MENU_TICK_EPILOGUE)
+    a.nop()
+
+    a.label("disp_state_15")
+    a.jal("Cave_HighScoresExit")
     a.nop()
     a.j(S.FN_MENU_TICK_EPILOGUE)
     a.nop()
@@ -390,10 +437,25 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.andi("$t1", "$t1", 1)
 
     a.label("grvs_r2")
+    a.addiu("$at", "$zero", 2)
+    a.bne("$a0", "$at", "grvs_r4")
+    a.nop()
     # Row 2: DMG SCALING (0=VANILLA, 1=PER CITY, 2=MILD, 3=OFF)
     a.lbu("$t1", S.OPT_OFF_DAMAGE_MOD, "$t0")
-    a.andi("$t1", "$t1", 3)
     a.la("$t2", "tbl_str_dmg_scale")
+    a.b("grvs_lookup")
+    a.andi("$t1", "$t1", 3)
+
+    a.label("grvs_r4")
+    # Row 4: ERASE HIGH SCORES (0="", 1="CONFIRM?", 2="ERASED!")
+    a.la("$t0", S.RAM_ERASE_HS_STATE)
+    a.lhu("$t1", 0, "$t0")
+    a.sltiu("$at", "$t1", 3)
+    a.bnez("$at", "grvs_r4_ok")
+    a.nop()
+    a.move("$t1", "$zero")
+    a.label("grvs_r4_ok")
+    a.la("$t2", "tbl_str_erase_hs")
 
     a.label("grvs_lookup")
     a.sll("$t1", "$t1", 2)
@@ -403,13 +465,20 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.nop()
 
     # =========================================================================
-    # Cave_DrawRowValue(u32 row) — Kills and redraws dynamic value for row 0..4
+    # Cave_DrawRowValue(u32 row) — Kills and redraws dynamic value if row has one
     # =========================================================================
     a.align(16)
     a.label("Cave_DrawRowValue")
-    a.sltiu("$at", "$a0", S.UNLEASHED_NUM_ROWS - 1)
-    a.bnez("$at", "drv_go")
+    a.sltiu("$at", "$a0", S.UNLEASHED_NUM_ROWS)
+    a.beqz("$at", "drv_ret")
     a.nop()
+    a.la("$t0", "g_unleashed_rows")
+    a.sll("$t1", "$a0", 4)
+    a.addu("$t0", "$t0", "$t1")
+    a.lw("$t2", 0x08, "$t0")
+    a.bnez("$t2", "drv_go")
+    a.nop()
+    a.label("drv_ret")
     a.jr("$ra")
     a.nop()
 
@@ -509,6 +578,8 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.sh("$t1", lo_st, "$t0")
 
     a.la("$t0", S.RAM_UNLEASHED_CURSOR)
+    a.sh("$zero", 0, "$t0")
+    a.la("$t0", S.RAM_ERASE_HS_STATE)
     a.sh("$zero", 0, "$t0")
 
     a.jal("Cave_DrawUnleashedMenu")
@@ -646,6 +717,15 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.sw("$a0", 0x10, "$sp")
 
     # Kill old selected, draw old unselected
+    a.la("$t0", S.RAM_ERASE_HS_STATE)
+    a.lh("$t1", 0, "$t0")
+    a.beqz("$t1", "ul_move_erase_ok")
+    a.nop()
+    a.sh("$zero", 0, "$t0")
+    a.jal("Cave_DrawRowValue")
+    a.addiu("$a0", "$zero", 4)
+    a.label("ul_move_erase_ok")
+
     a.la("$t0", S.RAM_UNLEASHED_CURSOR)
     a.lh("$t1", 0, "$t0")
     a.sll("$t2", "$t1", 4)
@@ -700,14 +780,40 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.b("ul_done")
     a.nop()
 
-    # 3. LEFT / RIGHT on rows 0..4
+    # 3. LEFT / RIGHT on rows 0..2 (option rows) or row 4 (cancel armed erase)
     a.label("ul_check_lr")
     a.la("$t0", S.RAM_UNLEASHED_CURSOR)
     a.lh("$t1", 0, "$t0")
-    a.sltiu("$at", "$t1", S.UNLEASHED_NUM_ROWS - 1)
-    a.beqz("$at", "ul_check_confirm")
+    a.sltiu("$at", "$t1", 3)
+    a.bnez("$at", "ul_lr_opt")
     a.nop()
 
+    # Row 4: Left/Right cancels armed ERASE HIGH SCORES state if non-zero
+    a.addiu("$at", "$zero", 4)
+    a.bne("$t1", "$at", "ul_check_confirm")
+    a.nop()
+    a.li32("$at", S.PAD_LEFT | S.PAD_RIGHT)
+    a.and_("$t0", "$s0", "$at")
+    a.beqz("$t0", "ul_check_confirm")
+    a.nop()
+    a.la("$t0", S.RAM_ERASE_HS_STATE)
+    a.lh("$t2", 0, "$t0")
+    a.beqz("$t2", "ul_check_confirm")
+    a.nop()
+    a.sh("$zero", 0, "$t0")
+    a.jal("Cave_DrawRowValue")
+    a.addiu("$a0", "$zero", 4)
+    hi_cd, lo_cd = split_hi_lo(S.RAM_MENU_COOLDOWN)
+    a.lui("$t0", hi_cd)
+    a.addiu("$t1", "$zero", 0x0B)
+    a.sh("$t1", lo_cd, "$t0")
+    _emit_halve_idle_timer(a)
+    a.jal(S.FN_PLAY_SFX)
+    a.addiu("$a0", "$zero", S.SFX_CURSOR)
+    a.b("ul_done")
+    a.nop()
+
+    a.label("ul_lr_opt")
     a.li32("$at", S.PAD_LEFT)
     a.and_("$t0", "$s0", "$at")
     a.bnez("$t0", "ul_lr_left")
@@ -744,7 +850,17 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.beq("$t1", "$at", "ul_exit_menu")
     a.nop()
 
-    # Row 0 confirm -> +10 fast scroll; Rows 1..5 confirm -> +1 step/toggle
+    # Row 3: VIEW HIGH SCORES -> enter State 13
+    a.addiu("$at", "$zero", 3)
+    a.beq("$t1", "$at", "ul_enter_hs")
+    a.nop()
+
+    # Row 4: ERASE HIGH SCORES (2-press confirmation)
+    a.addiu("$at", "$zero", 4)
+    a.beq("$t1", "$at", "ul_erase_hs")
+    a.nop()
+
+    # Row 0 confirm -> +10 fast scroll; Rows 1..2 confirm -> +1 step/toggle
     a.move("$a0", "$t1")
     a.bnez("$t1", "ul_conf_step1")
     a.nop()
@@ -756,6 +872,48 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.label("ul_conf_step1")
     a.jal("Cave_StepUnleashedRow")
     a.addiu("$a1", "$zero", 1)
+    a.b("ul_done")
+    a.nop()
+
+    # Enter High Scores Viewer -> State 13
+    a.label("ul_enter_hs")
+    hi_st, lo_st = split_hi_lo(S.RAM_MENU_STATE)
+    a.lui("$t0", hi_st)
+    a.addiu("$t1", "$zero", S.STATE_HS_ENTER)
+    a.sh("$t1", lo_st, "$t0")
+    _emit_halve_idle_timer(a)
+    a.jal(S.FN_PLAY_SFX)
+    a.addiu("$a0", "$zero", S.SFX_CONFIRM)
+    a.b("ul_done")
+    a.nop()
+
+    # Erase High Scores 2-press flow (0/2 -> 1 "CONFIRM?", 1 -> erase + 2 "ERASED!")
+    a.label("ul_erase_hs")
+    a.la("$t0", S.RAM_ERASE_HS_STATE)
+    a.lh("$t2", 0, "$t0")
+    a.addiu("$at", "$zero", 1)
+    a.beq("$t2", "$at", "ul_erase_do")
+    a.nop()
+    a.sh("$at", 0, "$t0")
+    a.jal("Cave_DrawRowValue")
+    a.addiu("$a0", "$zero", 4)
+    _emit_halve_idle_timer(a)
+    a.jal(S.FN_PLAY_SFX)
+    a.addiu("$a0", "$zero", S.SFX_CURSOR)
+    a.b("ul_done")
+    a.nop()
+
+    a.label("ul_erase_do")
+    a.jal("Cave_EraseHighScores")
+    a.nop()
+    a.la("$t0", S.RAM_ERASE_HS_STATE)
+    a.addiu("$t2", "$zero", 2)
+    a.sh("$t2", 0, "$t0")
+    a.jal("Cave_DrawRowValue")
+    a.addiu("$a0", "$zero", 4)
+    _emit_halve_idle_timer(a)
+    a.jal(S.FN_PLAY_SFX)
+    a.addiu("$a0", "$zero", S.SFX_CONFIRM)
     a.b("ul_done")
     a.nop()
 
@@ -828,6 +986,225 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.lw("$ra", 0x18, "$sp")
     a.jr("$ra")
     a.addiu("$sp", "$sp", 0x20)
+
+    # =========================================================================
+    # Spec 6: Cave_EraseHighScores() — Restores vanilla Midway default High Scores & saves SRAM
+    # =========================================================================
+    a.align(16)
+    a.label("Cave_EraseHighScores")
+    a.addiu("$sp", "$sp", -0x18)
+    a.sw("$ra", 0x14, "$sp")
+
+    a.la("$a0", S.RAM_HIGH_SCORES)
+    a.la("$a1", "g_default_high_scores")
+    a.jal(S.FN_MEMCPY)
+    a.addiu("$a2", "$zero", 0xB4)
+
+    # Always persist explicit reset to SRAM (preserves any saved game & Unleashed opts)
+    a.move("$a0", "$zero")
+    a.jal("Sram_Save")
+    a.move("$a1", "$zero")
+
+    a.lw("$ra", 0x14, "$sp")
+    a.jr("$ra")
+    a.addiu("$sp", "$sp", 0x18)
+
+    # =========================================================================
+    # Spec 6: Cave_HighScoresEnter() — State 13 (launches George Top Five screen)
+    # =========================================================================
+    a.align(16)
+    a.label("Cave_HighScoresEnter")
+    a.addiu("$sp", "$sp", -0x18)
+    a.sw("$ra", 0x14, "$sp")
+
+    a.jal(S.FN_CLEAR_SCREEN)
+    a.nop()
+
+    a.la("$t0", S.RAM_HS_MONSTER)
+    a.sh("$zero", 0, "$t0")
+
+    hi_hs, lo_hs = split_hi_lo(S.RAM_HS_SCREEN_IDX)
+    a.lui("$t0", hi_hs)
+    a.sh("$zero", lo_hs, "$t0")
+
+    hi_si, lo_si = split_hi_lo(S.RAM_SUBSTATE_INIT)
+    a.lui("$t0", hi_si)
+    a.sh("$zero", lo_si, "$t0")
+
+    a.jal(S.FN_DRAW_HIGH_SCORES)
+    a.nop()
+
+    hi_st, lo_st = split_hi_lo(S.RAM_MENU_STATE)
+    a.lui("$t0", hi_st)
+    a.addiu("$t1", "$zero", S.STATE_HS_LOOP)
+    a.sh("$t1", lo_st, "$t0")
+
+    hi_cd, lo_cd = split_hi_lo(S.RAM_MENU_COOLDOWN)
+    a.lui("$t0", hi_cd)
+    a.addiu("$t1", "$zero", 0x0B)
+    a.sh("$t1", lo_cd, "$t0")
+
+    hi_it, lo_it = split_hi_lo(S.RAM_IDLE_TIMER)
+    a.lui("$t0", hi_it)
+    a.sh("$zero", lo_it, "$t0")
+
+    a.lw("$ra", 0x14, "$sp")
+    a.jr("$ra")
+    a.addiu("$sp", "$sp", 0x18)
+
+    # =========================================================================
+    # Spec 6: Cave_HighScoresLoop() — State 14 (Left/Right/A cycle, B exits)
+    # =========================================================================
+    a.align(16)
+    a.label("Cave_HighScoresLoop")
+    a.addiu("$sp", "$sp", -0x20)
+    a.sw("$ra", 0x18, "$sp")
+    a.sw("$s0", 0x14, "$sp")  # pad_held
+
+    hi_it, lo_it = split_hi_lo(S.RAM_IDLE_TIMER)
+    a.lui("$t0", hi_it)
+    a.sh("$zero", lo_it, "$t0")
+
+    hi_sf, lo_sf = split_hi_lo(S.RAM_MENU_SUBFLAG)
+    a.lui("$t0", hi_sf)
+    a.sh("$zero", lo_sf, "$t0")
+
+    hi_p, lo_p = split_hi_lo(S.RAM_PAD_HELD)
+    a.lui("$t0", hi_p)
+    a.lw("$s0", lo_p, "$t0")
+
+    a.jal(S.FN_GET_PAD_PRESSED)
+    a.nop()
+
+    # B button -> exit to State 15
+    a.li32("$at", S.PAD_BACK)
+    a.and_("$t0", "$v0", "$at")
+    a.beqz("$t0", "hsl_chk_cd")
+    a.nop()
+
+    hi_st, lo_st = split_hi_lo(S.RAM_MENU_STATE)
+    a.lui("$t0", hi_st)
+    a.addiu("$t1", "$zero", S.STATE_HS_EXIT)
+    a.sh("$t1", lo_st, "$t0")
+    a.jal(S.FN_PLAY_SFX)
+    a.addiu("$a0", "$zero", S.SFX_CONFIRM)
+    a.b("hsl_done")
+    a.nop()
+
+    a.label("hsl_chk_cd")
+    hi_cd, lo_cd = split_hi_lo(S.RAM_MENU_COOLDOWN)
+    a.lui("$t0", hi_cd)
+    a.lh("$t1", lo_cd, "$t0")
+    a.bnez("$t1", "hsl_done")
+    a.nop()
+
+    # Left -> -1, Right or Confirm (A/Start) -> +1
+    a.li32("$at", S.PAD_LEFT)
+    a.and_("$t0", "$s0", "$at")
+    a.bnez("$t0", "hsl_prev")
+    a.nop()
+
+    a.li32("$at", S.PAD_RIGHT)
+    a.and_("$t0", "$s0", "$at")
+    a.bnez("$t0", "hsl_next")
+    a.nop()
+
+    a.li32("$at", S.PAD_CONFIRM)
+    a.and_("$t0", "$v0", "$at")
+    a.beqz("$t0", "hsl_done")
+    a.nop()
+
+    a.label("hsl_next")
+    a.addiu("$t2", "$zero", 1)
+    a.b("hsl_switch")
+    a.nop()
+
+    a.label("hsl_prev")
+    a.addiu("$t2", "$zero", -1)
+
+    a.label("hsl_switch")
+    a.la("$t0", S.RAM_HS_MONSTER)
+    a.lh("$t1", 0, "$t0")
+    a.addu("$t1", "$t1", "$t2")
+    a.bgez("$t1", "hsl_hi")
+    a.nop()
+    a.addiu("$t1", "$zero", 2)
+    a.label("hsl_hi")
+    a.slti("$at", "$t1", 3)
+    a.bnez("$at", "hsl_st")
+    a.nop()
+    a.move("$t1", "$zero")
+    a.label("hsl_st")
+    a.sh("$t1", 0, "$t0")
+
+    a.jal(S.FN_CLEAR_SCREEN)
+    a.nop()
+
+    a.la("$t0", S.RAM_HS_MONSTER)
+    a.lhu("$t1", 0, "$t0")
+    hi_hs, lo_hs = split_hi_lo(S.RAM_HS_SCREEN_IDX)
+    a.lui("$t0", hi_hs)
+    a.sh("$t1", lo_hs, "$t0")
+
+    hi_si, lo_si = split_hi_lo(S.RAM_SUBSTATE_INIT)
+    a.lui("$t0", hi_si)
+    a.sh("$zero", lo_si, "$t0")
+
+    a.jal(S.FN_DRAW_HIGH_SCORES)
+    a.nop()
+
+    hi_cd, lo_cd = split_hi_lo(S.RAM_MENU_COOLDOWN)
+    a.lui("$t0", hi_cd)
+    a.addiu("$t1", "$zero", 0x0B)
+    a.sh("$t1", lo_cd, "$t0")
+    a.jal(S.FN_PLAY_SFX)
+    a.addiu("$a0", "$zero", S.SFX_CURSOR)
+
+    a.label("hsl_done")
+    a.lw("$s0", 0x14, "$sp")
+    a.lw("$ra", 0x18, "$sp")
+    a.jr("$ra")
+    a.addiu("$sp", "$sp", 0x20)
+
+    # =========================================================================
+    # Spec 6: Cave_HighScoresExit() — State 15 (restores Unleashed Menu cleanly)
+    # =========================================================================
+    a.align(16)
+    a.label("Cave_HighScoresExit")
+    a.addiu("$sp", "$sp", -0x18)
+    a.sw("$ra", 0x14, "$sp")
+
+    a.jal(S.FN_CLEAR_SCREEN)
+    a.nop()
+    a.jal(S.FN_MENU_RESET_OBJS)
+    a.nop()
+    a.jal(S.FN_MENU_INIT_BG)
+    a.nop()
+
+    hi_si, lo_si = split_hi_lo(S.RAM_SUBSTATE_INIT)
+    a.lui("$t0", hi_si)
+    a.addiu("$t1", "$zero", 1)
+    a.sh("$t1", lo_si, "$t0")
+
+    hi_st, lo_st = split_hi_lo(S.RAM_MENU_STATE)
+    a.lui("$t0", hi_st)
+    a.addiu("$t1", "$zero", S.STATE_UNLEASHED_LOOP)
+    a.sh("$t1", lo_st, "$t0")
+
+    hi_cd, lo_cd = split_hi_lo(S.RAM_MENU_COOLDOWN)
+    a.lui("$t0", hi_cd)
+    a.addiu("$t1", "$zero", 0x0B)
+    a.sh("$t1", lo_cd, "$t0")
+
+    a.jal("Cave_DrawUnleashedMenu")
+    a.nop()
+
+    a.jal(S.FN_MENU_SET_BANNER)
+    a.addiu("$a0", "$zero", 3)
+
+    a.lw("$ra", 0x14, "$sp")
+    a.jr("$ra")
+    a.addiu("$sp", "$sp", 0x18)
 
     # =========================================================================
     # Cave_ApplyCitySelect() — Called on Menu State 1 (START GAME only!)
@@ -949,17 +1326,19 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.label("txt_title_unleashed")
     a.bytes_data(_make_text_obj(200, 92, S.COLOR_UNSEL, S.FN_TEXT_CB_CENTERED, 0x0000, "UNLEASHED"))
 
-    # 4-row Unleashed Submenu descriptor table (16 B/entry: sel_ptr, unsel_ptr, val_ptr, sel_id|unsel_id)
+    # 6-row Unleashed Submenu descriptor table (16 B/entry: sel_ptr, unsel_ptr, val_ptr, sel_id|unsel_id)
     rows_spec = [
-        ("city",   95,  "CITY",                True),
-        ("df",     119, "DAMAGE FRIENDS",      True),
-        ("dscale", 143, "DMG SCALING",         True),
-        ("ret",    179, "RETURN TO MAIN MENU", False),
+        ("city",    79,  "CITY",                True,  270),
+        ("df",      99,  "DAMAGE FRIENDS",      True,  270),
+        ("dscale",  119, "DMG SCALING",         True,  270),
+        ("viewhs",  139, "VIEW HIGH SCORES",    False, 270),
+        ("erasehs", 159, "RESET SCORES",        True,  290),
+        ("ret",     179, "RETURN TO MAIN MENU", False, 270),
     ]
 
     a.align(16)
     a.label("g_unleashed_rows")
-    for idx, (tag, _y, _lbl, has_val) in enumerate(rows_spec):
+    for idx, (tag, _y, _lbl, has_val, _vx) in enumerate(rows_spec):
         unsel_id = S.OBJ_SUB_BASE + idx * 2
         sel_id = unsel_id + 1
         a.word(f"txt_sub_{tag}_sel")
@@ -967,7 +1346,7 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
         a.word(f"txt_sub_{tag}_val" if has_val else 0)
         a.word((sel_id << 16) | unsel_id)
 
-    for idx, (tag, y, lbl, has_val) in enumerate(rows_spec):
+    for idx, (tag, y, lbl, has_val, vx) in enumerate(rows_spec):
         unsel_id = S.OBJ_SUB_BASE + idx * 2
         sel_id = unsel_id + 1
         a.align(4)
@@ -979,7 +1358,7 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
         if has_val:
             a.align(4)
             a.label(f"txt_sub_{tag}_val")
-            a.bytes_data(_make_text_obj(270, y, S.COLOR_UNSEL, S.FN_TEXT_CB_CENTERED, S.OBJ_SUB_VAL_BASE + idx, ""))
+            a.bytes_data(_make_text_obj(vx, y, S.COLOR_UNSEL, S.FN_TEXT_CB_CENTERED, S.OBJ_SUB_VAL_BASE + idx, ""))
 
     # Value string tables
     a.align(4)
@@ -993,13 +1372,27 @@ def emit_menu_and_city_routines(a: MipsAsm, clean_rom: bytes | bytearray) -> Non
     a.word("str_mild")
     a.word("str_off")
 
+    a.label("tbl_str_erase_hs")
+    a.word("str_empty")
+    a.word("str_confirm")
+    a.word("str_erased")
+
     for s_lbl, s_txt in (
         ("str_on", "ON"),
         ("str_off", "OFF"),
         ("str_vanilla", "VANILLA"),
         ("str_per_city", "PER CITY"),
         ("str_mild", "MILD"),
+        ("str_empty", ""),
+        ("str_confirm", "CONFIRM?"),
+        ("str_erased", "ERASED!"),
     ):
         a.align(4)
         a.label(s_lbl)
         a.bytes_data(_make_cstr(s_txt))
+
+    # Vanilla Midway default High Scores table (180 B from clean ROM 0x07E260..0x07E313)
+    a.align(4)
+    a.label("g_default_high_scores")
+    hs_rom_off = S.cpu_to_rom(S.RAM_HIGH_SCORES)
+    a.bytes_data(bytes(clean_rom[hs_rom_off : hs_rom_off + 0xB4]))

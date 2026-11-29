@@ -43,6 +43,12 @@
       "kind": "hook"
     },
     {
+      "start": "0x0150AC",
+      "end": "0x0150AF",
+      "label": "hook_ctrl_config_exit_autosave",
+      "kind": "hook"
+    },
+    {
       "start": "0x015778",
       "end": "0x01577F",
       "label": "hook_menu_state_dispatch",
@@ -76,6 +82,12 @@
       "start": "0x031888",
       "end": "0x03188F",
       "label": "hook_hud_bar_color2",
+      "kind": "hook"
+    },
+    {
+      "start": "0x038B6C",
+      "end": "0x038B6F",
+      "label": "hook_restore_game_city_intro_timer",
       "kind": "hook"
     },
     {

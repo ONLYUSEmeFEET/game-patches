@@ -21,7 +21,9 @@ RAM_CAVE_CODE = 0x803F0000   # 0x803F0000..0x803F3FFF (16 KB code + rodata + cus
 RAM_CAVE_BSS = 0x803F4000    # 0x803F4000..0x803F5FFF (8 KB custom BSS, zeroed at boot)
 RAM_UNLEASHED_OPTS = 0x803F4000    # 16-byte persistent Unleashed options (+0x00 u16 city_idx)
 UNLEASHED_OPTS_SIZE = 0x0010
-RAM_UNLEASHED_CURSOR = 0x803F4010  # s16 current row in Unleashed Submenu (0..6)
+RAM_UNLEASHED_CURSOR = 0x803F4010  # s16 current row in Unleashed Submenu (0..5)
+RAM_HS_MONSTER = 0x803F4012        # s16 active monster in High Scores viewer (0=George, 1=Lizzie, 2=Ralph)
+RAM_ERASE_HS_STATE = 0x803F4014    # s16 Erase High Scores confirm state (0=idle, 1=CONFIRM?, 2=ERASED!)
 RAM_SRAM_BUF = 0x803F6000    # 0x803F6000..0x803F67FF (2 KB 16-byte aligned SRAM staging buf)
 RAM_CAVE_END = 0x803FFE00    # End of reserved RDRAM (63.5 KB total)
 
@@ -39,6 +41,7 @@ FN_DRAW_PARSED_TEXT = 0x80000ADC
 FN_TEXT_CB_CENTERED = 0x80000B10
 FN_TEXT_CB_LEFT = 0x80000B50
 FN_PARSE_TEXT_OBJ = 0x800010A4
+FN_DRAW_HIGH_SCORES = 0x80011F58
 FN_GET_PAD_PRESSED = 0x8001228C
 FN_MENU_START_GAME = 0x800122AC
 FN_MENU_MUSIC_VOL = 0x80012328
@@ -51,6 +54,8 @@ FN_MENU_CLEANUP_BANNER = 0x80012E0C
 FN_MENU_CLEANUP_MAIN = 0x80012E90
 FN_MENU_SET_BANNER = 0x80012FC0
 FN_MENU_TICK_EPILOGUE = 0x80015120
+FN_MENU_INIT_BG = 0x80015130
+FN_MENU_RESET_OBJS = 0x800152E0
 FN_CPAK_SHOW_MSG = 0x8001538C
 FN_CPAK_LOAD = 0x800162D0
 FN_BOOT_TRAMPOLINE = 0x800162E0
@@ -60,6 +65,7 @@ FN_CPAK_PACK_OPTIONS = 0x80017078
 FN_CPAK_PACK_SAVE_GAME = 0x800171D8
 FN_CPAK_UNPACK_SAVE_GAME = 0x80017430
 FN_KILL_OBJ_BY_ID = 0x8002F674
+FN_CLEAR_SCREEN = 0x80039D8C
 FN_RESET_WORLD_TOUR = 0x8004D118
 FN_PLAY_SFX = 0x8005D200
 FN_BOOT_AFTER_OVERLAY = 0x800603AC
@@ -88,6 +94,9 @@ RAM_MENU_CURSOR = 0x800BF7DE      # s16 (sh/lh): Main Menu cursor (0..6)
 RAM_PLAYERS = 0x800BF868          # Player[3], stride 0x1CC (+0x00 id, +0x02 lives, +0x04 hp, +0x44 active)
 PLAYER_STRIDE = 0x01CC
 RAM_TEXT_STR_PTR = 0x800BFE3C     # u32 (char*): dynamic string ptr for DrawParsedTextObj
+RAM_SUBSTATE_INIT = 0x800BFE96    # s16 (sh/lh): 0=needs init, 1=initialized (used by Menu & High Scores)
+RAM_HS_SCREEN_IDX = 0x800BFEB2    # u16 (sh/lhu): High Scores monster index (0=George, 1=Lizzie, 2=Ralph)
+RAM_HIGH_SCORES = 0x8007D660      # 15 entries x 12 bytes (0xB4 B) = 3 monsters x Top 5
 RAM_IDLE_TIMER = 0x800D661C       # s16 (sh/lh): 30s Attract Mode timeout counter
 RAM_MENU_SUBFLAG = 0x800D6632     # s16 (sh/lh): zeroed in menu states
 RAM_DAY_CURRENT = 0x800DB09E      # s16
@@ -137,19 +146,22 @@ SFX_CURSOR = 0x5B
 
 CPAK_SAVE_SUCCESS = 0x03E8        # 1000 (verified in Spec 1 F10)
 
-# Custom Menu States & Object IDs (Spec 2 + Spec 3)
+# Custom Menu States & Object IDs (Spec 2 + Spec 3 + Spec 6)
 STATE_UNLEASHED_ENTER = 10
 STATE_UNLEASHED_LOOP = 11
 STATE_UNLEASHED_EXIT = 12
+STATE_HS_ENTER = 13
+STATE_HS_LOOP = 14
+STATE_HS_EXIT = 15
 
 OBJ_UNLEASHED_MAIN_UNSEL = 0x0416
 OBJ_UNLEASHED_MAIN_SEL = 0x0417
 
-# 4-row Unleashed Submenu Object IDs (contiguous 0x0420..0x0432)
-UNLEASHED_NUM_ROWS = 4
+# 6-row Unleashed Submenu Object IDs (contiguous 0x0420..0x0435)
+UNLEASHED_NUM_ROWS = 6
 OBJ_SUB_BASE = 0x0420
-OBJ_SUB_END_EXCL = 0x0433         # kills 0x0420..0x0432 in Cave_UnleashedExit
-OBJ_SUB_VAL_BASE = 0x0430         # value IDs for rows 0..2 = 0x0430..0x0432
+OBJ_SUB_END_EXCL = 0x0436         # kills 0x0420..0x0435 in Cave_UnleashedExit
+OBJ_SUB_VAL_BASE = 0x0430         # value IDs: rows 0..2 = 0x0430..0x0432, row 4 = 0x0434
 
 # Spec 4 Save/Load submenu SRAM + Auto-Save hint Object IDs
 OBJ_SAVE_HINT_1 = 0x0438

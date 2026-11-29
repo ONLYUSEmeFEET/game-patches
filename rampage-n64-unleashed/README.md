@@ -1,8 +1,8 @@
-# Rampage: World Tour Unleashed 64 (v1.0)
+# Rampage: World Tour Unleashed 64 (v1.1)
 
 **Rampage: World Tour Unleashed 64** is a Nintendo 64 ROM hack and definitive quality-of-life edition of **Rampage: World Tour (USA)** by **AJ Ryan (@ONLYUSEmeFEET)**.
 
-Built from the ground up in MIPS R4300i assembly, **Unleashed 64** replaces the N64 version's clunky Controller Pak saving with native **32 KB Cartridge SRAM** (so your Rumble Pak can stay plugged in permanently), skips all obsolete Controller Pak / Rumble Pak nag prompts, adds an **Unleashed Options** menu with **134-City Select** (including all 5 hidden secret stages), **Damage Friends (Friendly Fire)** toggle, **Arcade Damage Scaling** control, **15 new custom monster palettes with matching HUD health bars** (9 colors per monster!), and automatic boot-load + auto-save of your options, Unleashed settings, and High Scores.
+Built from the ground up in MIPS R4300i assembly, **Unleashed 64** replaces the N64 version's clunky Controller Pak saving with native **32 KB Cartridge SRAM** (so your Rumble Pak can stay plugged in permanently), skips all obsolete Controller Pak / Rumble Pak nag prompts, adds an **Unleashed Options** menu with **134-City Select** (including all 5 hidden secret stages), **Damage Friends (Friendly Fire)** toggle, **Arcade Damage Scaling** control, **View / Reset High Scores**, **15 new custom monster palettes with matching HUD health bars** (9 colors per monster!), improved **Restore Game** behavior, and automatic boot-load + auto-save of your options, player controller configs, Unleashed settings, and High Scores.
 
 ---
 
@@ -11,7 +11,8 @@ Built from the ground up in MIPS R4300i assembly, **Unleashed 64** replaces the 
 ### 1. Native 32 KB Cartridge SRAM Saving (Rumble Pak Always Ready!)
 - Replaces the Controller Pak save/load routines with interrupt-safe **32 KB Cartridge SRAM** PI DMA (`N64 Advanced Homebrew Header` enabled for automatic SRAM detection on EverDrive, SummerCart64, Ares, mupen64plus-next, and Simple64).
 - **Zero Nag Prompts:** Skips the boot-time Controller Pak/Rumble Pak warning screen, the 15-second Day 1 `"to use a rumble pak, insert it now"` prompt, and the post-city Auto-Save Rumble Pak prompt.
-- **Auto-Load on Boot & Auto-Save Everything:** Silently loads your saved Options, Unleashed settings, and all 15 High Scores (`George`, `Lizzie`, `Ralph` Top 5) on boot. When **Auto-Save** (now `ENABLED` by default) is on, exiting the Unleashed menu, starting a game, or clearing a city automatically persists your options, Unleashed settings, High Scores, and saved game (including custom monster colors!).
+- **Auto-Load on Boot & Auto-Save Everything:** Silently loads your saved Options, player Controller Configs, Unleashed settings, and all 15 High Scores (`George`, `Lizzie`, `Ralph` Top 5) on boot. When **Auto-Save** (now `ENABLED` by default) is on, exiting Controller Config, exiting the Unleashed menu, starting a game, or clearing a city automatically persists your options, controller mappings, Unleashed settings, High Scores, and saved game (including custom monster colors!).
+- **Clean Restore Game Flow:** Resuming a saved game via **`RESTORE GAME`** now displays the **City Name intro screen** cleanly (instead of flashing past it), resets every player's **score to `0`**, and restores every active player's **health to maximum (`100%`)**.
 - **Clean Save/Load Menu:** Main Menu `CONTROLLER PAK` is renamed to **`SAVE / LOAD`**, with all 5 items cleanly aligned to match the Unleashed submenu.
 
 ### 2. Unleashed Options Menu
@@ -23,6 +24,8 @@ Select **`UNLEASHED`** from the Main Menu to configure:
   - **`PER CITY`**: Keeps the arcade curve within each stage, but resets the escalation timer at the start of every new city.
   - **`MILD`**: Halves all flat escalation bonuses.
   - **`OFF`**: Disables the flat quarter-muncher escalation bonuses completely (keeps spawn grace and baseline damage).
+- **`VIEW HIGH SCORES`**: View the official George, Lizzie, and Ralph Top Five High Scores screens directly from the menu (**Left / Right / A** to cycle monsters, **B** to return).
+- **`RESET SCORES`**: Two-press confirmed reset (`CONFIRM?` → `ERASED!`) that restores all 15 High Score entries back to the vanilla Midway defaults and saves immediately to SRAM (preserving your saved game and Unleashed options).
 
 ### 3. 9 Selectable Colors per Monster + Matching HUD Health Bars
 Press **Up / Down** on Monster Select to cycle through **9 colors** per monster (`0–3` vanilla + `4–8` brand-new custom palettes with eyes, teeth, and claws preserved verbatim — plus matching custom RGB555 HUD health-bar fill & border colors!):
@@ -61,22 +64,31 @@ Press **Up / Down** on Monster Select to cycle through **9 colors** per monster 
 
 ## Patching Instructions & Verified Checksums
 
-Apply **`Rampage - World Tour Unleashed 64 v1.0.bps`** to a clean USA big-endian (`.z64`) ROM using **[Floating IPS (Flips)](https://www.romhacking.net/utilities/1040/)** or **[RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/)**.
+Apply **`Rampage - World Tour Unleashed 64 v1.1.bps`** to a clean USA big-endian (`.z64`) ROM using **[Floating IPS (Flips)](https://www.romhacking.net/utilities/1040/)** or **[RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/)**.
 
 - **Clean Source ROM**: `Rampage - World Tour (USA).z64` (No-Intro, big-endian `.z64`)
   - Size: `12,582,912` bytes (12 MB)
   - CRC32: `211119DD`
   - MD5: `4645672a0cf00ada9b5e37cfde8b024e`
   - SHA-1: `7a6c8758e67fd3da99e3420983c0d6df83e41c6b`
-- **Patched Output ROM**: `Rampage - World Tour Unleashed 64.z64` (v1.0)
+- **Patched Output ROM**: `Rampage - World Tour Unleashed 64.z64` (v1.1)
   - Size: `12,582,912` bytes (12 MB)
-  - CRC32: `9A61772E`
-  - MD5: `6e8b9481966c10759697f8dabab4d169`
-  - SHA-1: `37929a8e75841a6b089b2204c57816e49bd574de`
-  - N64 CIC-6102 Header CRC1 / CRC2: `4DFFF61E` / `63070A5E`
-- **BPS Patch**: [`Rampage - World Tour Unleashed 64 v1.0.bps`](Rampage%20-%20World%20Tour%20Unleashed%2064%20v1.0.bps)
-  - Size: `13,501` bytes
+  - CRC32: `65FF9D53`
+  - MD5: `cad55db47734433f879e6cb3569f1264`
+  - SHA-1: `697655bf1832a33f7e815eedb2cfb92ee71ba79e`
+  - N64 CIC-6102 Header CRC1 / CRC2: `4DE0F78E` / `1D2AE47F`
+- **BPS Patch**: [`Rampage - World Tour Unleashed 64 v1.1.bps`](Rampage%20-%20World%20Tour%20Unleashed%2064%20v1.1.bps)
+  - Size: `15,011` bytes
   - Patch CRC32: `2144DF1C` (round-trip verified)
+
+---
+
+## Changelog
+- **v1.1:**
+  - Auto-save all players' Controller Config button mappings to SRAM upon exiting Controller Config (when Auto-Save is enabled).
+  - Resuming a saved game via `RESTORE GAME` now shows the City Name intro screen cleanly, resets player scores to `0`, and restores active players' health to maximum (`100%`).
+  - Added **`VIEW HIGH SCORES`** (George / Lizzie / Ralph Top Five viewer) and **`RESET SCORES`** (2-press confirmed reset to vanilla Midway defaults, persisted to SRAM) to the Unleashed Options menu.
+- **v1.0:** Initial release (32 KB Cartridge SRAM, zero Pak nag prompts, Unleashed menu with 134-City Select, Damage Friends, Arcade Damage Scaling, 15 custom monster palettes + matching HUD bars, boot auto-load & auto-save).
 
 > **Emulator / Flashcart Note:** This patch sets the **N64 Advanced Homebrew Header** (`0x34..0x37 = 01 01 01 FF`, `0x3C..0x3F = 45 44 45 30`) so modern emulators (mupen64plus-next, Ares, Simple64) and flashcarts (EverDrive-64 X7, SummerCart64) automatically select **32 KB SRAM** with Rumble Pak support. If using an older emulator that ignores the homebrew header, manually set Save Type to **SRAM (32 KB)**.
 
