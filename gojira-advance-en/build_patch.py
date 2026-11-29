@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build & verify Gojira: Kaijuu Dairantou Advance (English) — clean 4 MB, 0-ASM localization."""
+"""Build & verify Gojira: Kaijuu Dairantou Advance (English) – clean 4 MB, 0-ASM localization."""
 
 from __future__ import annotations
 
@@ -899,7 +899,7 @@ def main() -> int:
 
     used = cursor - CAVE_BASE
     cap = CAVE_END - CAVE_BASE
-    print(f"4 MB Cave usage: {used:,} B ({used / 1024:.1f} KB) / {cap:,} B ({cap / 1024:.1f} KB) — {cap - used:,} B free")
+    print(f"4 MB Cave usage: {used:,} B ({used / 1024:.1f} KB) / {cap:,} B ({cap / 1024:.1f} KB) – {cap - used:,} B free")
 
     # 7. Strict Diff Gate on entire 4 MB ROM
     assert len(rom) == EXPECTED_JPN_SIZE

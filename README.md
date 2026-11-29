@@ -2,7 +2,7 @@
 
 A collection of retro console ROM hacks, patches (`.bps` / `.ips`), build scripts, and documentation by **AJ Ryan (@ONLYUSEmeFEET)**.
 
-> **Official Releases:** **[ROMhacking.net](https://www.romhacking.net/)** (along with this GitHub repository) is the **official place** where all of my patches are uploaded and maintained. Mirrors or re-uploads on third-party sites (such as ROMhack Plaza) are not maintained by me and may be outdated—please always grab the latest versions from ROMhacking.net or this repository!
+> **Official Releases:** **[ROMhacking.net](https://www.romhacking.net/)** (along with this GitHub repository) is the **official place** where all of my patches are uploaded and maintained. Mirrors or re-uploads on third-party sites (such as ROMhack Plaza) are not maintained by me and may be outdated–please always grab the latest versions from ROMhacking.net or this repository!
 >
 > **No ROMs are distributed in this repository.** All patches require your own legally obtained clean source ROM. Local ROMs are kept in a `.gitignore`d `roms/` folder.
 
@@ -19,19 +19,19 @@ A collection of retro console ROM hacks, patches (`.bps` / `.ips`), build script
 | **Sonic Jam Reborn v0.2** | Tiger Game.Com | [`sonic-jam-reborn/`](sonic-jam-reborn/) | `.bps`, `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10416/) |
 | **Ranger of Rage 2** | Sega Genesis / Mega Drive | [`ranger-of-rage-2/`](ranger-of-rage-2/) | `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/4107/) |
 
-## Featured Screenshots — Rampage: World Tour Unleashed 64 v1.1
+## Featured Screenshots – Rampage: World Tour Unleashed 64 v1.1
 
-| Title Screen (`UNLEASHED`) | Secret Stage (`UNDERWORLD`) — Cobalt George + Cobalt HUD |
+| Title Screen (`UNLEASHED`) | Secret Stage (`UNDERWORLD`) – Cobalt George + Cobalt HUD |
 | :---: | :---: |
 | ![Rampage World Tour Unleashed 64 Title Screen](rampage-n64-unleashed/screenshots/title_screen.png) | ![Cobalt George in Underworld](rampage-n64-unleashed/screenshots/secret_level_cobalt_george.png) |
 
-## Featured Screenshots — Godzilla: Domination! DX v1.0
+## Featured Screenshots – Godzilla: Domination! DX v1.0
 
 | Title Screen (`DX`) | Nighttime Tokyo (`Tokyo 1`) 4P Battle |
 | :---: | :---: |
 | ![Godzilla Domination DX Title Screen](godzilla-domination-dx/screenshots/title_screen.png) | ![Nighttime Tokyo 1 4P Battle](godzilla-domination-dx/screenshots/battle_tokyo1_night.png) |
 
-## Featured Screenshots — Tails Pocket Adventure
+## Featured Screenshots – Tails Pocket Adventure
 
 | Title Screen | Sky Chase (5-1) Tornado Swap |
 | :---: | :---: |

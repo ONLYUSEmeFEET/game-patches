@@ -1,9 +1,9 @@
-# Gojira: Kaijuu Dairantou Advance — English Translation (v1.0)
+# Gojira: Kaijuu Dairantou Advance – English Translation (v1.0)
 
 An English translation patch for **Gojira: Kaijuu Dairantou Advance** (*ゴジラ 怪獣大乱闘 アドバンス*, Japan, `AG4J`) on Game Boy Advance.
 
 ## About This Translation
-Released in Japan in late 2003 as a *Godzilla: Tokyo S.O.S.* tie-in — a year after the Western *Godzilla: Domination!* release — **Gojira: Kaijuu Dairantou Advance** features updated *Tokyo S.O.S.* monster sprites and palettes (charcoal Godzilla, Kiryu/Type-3 Mechagodzilla, and 2003 Mothra), Japanese-exclusive Rule Select modes (**Survival** and **Adrenaline**), and a randomized Story Mode stage order.
+Released in Japan in late 2003 as a *Godzilla: Tokyo S.O.S.* tie-in – a year after the Western *Godzilla: Domination!* release – **Gojira: Kaijuu Dairantou Advance** features updated *Tokyo S.O.S.* monster sprites and palettes (charcoal Godzilla, Kiryu/Type-3 Mechagodzilla, and 2003 Mothra), Japanese-exclusive Rule Select modes (**Survival** and **Adrenaline**), and a randomized Story Mode stage order.
 
 This patch ports the official English script and localized UI graphics from *Godzilla: Domination!* (USA) onto the Japanese ROM while preserving 100% of the Japanese version's original gameplay, sprites, palettes, and modes:
 
@@ -31,7 +31,7 @@ This patch ports the official English script and localized UI graphics from *God
 | :--- | ---: | :--- | :--- | :--- |
 | **Target ROM** (`Gojira - Kaijuu Dairantou Advance (Japan).gba`) | `4,194,304 B` | `3157A4FC` | `F05F356FACB38A1C330FA3D80FF3BD28` | `985599E9F65D58D67170CA9AD3EB406C6ED25217` |
 | **Patched ROM** (`Gojira Advance (English).gba`) | `4,194,304 B` | `19D36E69` | `87AC210CBB59ACA32E019B4297AB3A5C` | `D92E3C0599609B9F3E713314914C9D4705857E46` |
-| **BPS Patch** (`Gojira Advance (English).bps`) | `120,373 B` | `2144DF1C` | — | — |
+| **BPS Patch** (`Gojira Advance (English).bps`) | `120,373 B` | `2144DF1C` | – | – |
 
 ## Patching Instructions
 1. Obtain a clean Japanese ROM of **Gojira - Kaijuu Dairantou Advance (Japan)** matching CRC32 `3157A4FC`.

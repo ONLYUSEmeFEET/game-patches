@@ -1,10 +1,10 @@
-# Gojira: Kaijuu Dairantou Advance (English) — Project Context
+# Gojira: Kaijuu Dairantou Advance (English) – Project Context
 
 > Single source of truth for reverse-engineered addresses, hardware rules, data cave layout, and build/test commands.
 
 ## 1. Target Platform & Toolchain
 - **System**: Game Boy Advance (GBA)
-- **CPU / ISA**: ARM7TDMI (32-bit ARM / 16-bit Thumb, little-endian) — **0 ASM hooks** (pure data/text/UI localization)
+- **CPU / ISA**: ARM7TDMI (32-bit ARM / 16-bit Thumb, little-endian) – **0 ASM hooks** (pure data/text/UI localization)
 - **Memory Map**: ROM mapped at `0x08000000` (4 MB, no ROM expansion)
 - **Display / Tile Format**: 8x8 4bpp (16-color) & 8bpp (256-color) chunky LE tiles
 - **Palette Format**: 15-bit `0BGR` (`RGB555`) LE, index 0 = transparent
@@ -41,7 +41,7 @@
   - **20 Direct 1-to-1 English UI Redirects (`JPN ← USA`)**: `115←128`, `214←133`, `215←131`, `219←146`, `220←93`, `221←204`, `222←48`, `223←57`, `224←122`, `225←98`, `226←56`, `227←97`, `232←129`, `233←126`, `235←198`, `238←197`, `239←137`, `241←207`, `390←364`, `391←366`.
   - **`JPN[228]` (22f Mode/Rule Pills)**: `USA[124]` (19f) + 3 English Rule Select pills (`NORMAL RULE`, `SURVIVAL RULE`, `ADRENALINE RULE`).
   - **`JPN[234]` (4f Mode/Rule Headers)**: `USA[95]` (3f) + frame 0 duplicated.
-  - **`JPN[229]` (9f Big Nameplates — Monster Select, 2P VS, Winner)**: `USA[147]` with frame 3 replaced by `KIRYU™`.
+  - **`JPN[229]` (9f Big Nameplates – Monster Select, 2P VS, Winner)**: `USA[147]` with frame 3 replaced by `KIRYU™`.
   - **`JPN[240]` (19f Custom Mode Small Names)**: `USA[67]` with frame 3 replaced by `KIRYU`.
   - **`JPN[216]` (6f 3P/4P VS Nameplates)**: `USA[119]` with frame 3 replaced by `KIRYU`.
   - **`JPN[25]` (Battle HUD Tileset)**: `USA[12]` with tiles `0x3E..0x40` overwritten in-place with `KIRYU` in the vanilla 3×5 outlined HUD font.
