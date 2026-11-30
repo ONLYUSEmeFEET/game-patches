@@ -20,6 +20,12 @@ A collection of retro console ROM hacks, patches (`.bps` / `.ips`), build script
 | **Sonic Jam Reborn v0.2** | Tiger Game.Com | [`sonic-jam-reborn/`](sonic-jam-reborn/) | `.bps`, `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10416/) |
 | **Ranger of Rage 2** | Sega Genesis / Mega Drive | [`ranger-of-rage-2/`](ranger-of-rage-2/) | `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/4107/) |
 
+## Featured Screenshots – Alien vs. Predator DX v1.0
+
+| Title Screen (`DX`) | Main-Menu `DX OPTIONS` |
+| :---: | :---: |
+| ![Alien vs. Predator DX Title Screen](alien-vs-predator-dx/screenshots/title_screen.png) | ![Alien vs. Predator DX Options Menu](alien-vs-predator-dx/screenshots/dx_options_menu.png) |
+
 ## Featured Screenshots – Rampage: World Tour Unleashed 64 v1.1
 
 | Title Screen (`UNLEASHED`) | Secret Stage (`UNDERWORLD`) – Cobalt George + Cobalt HUD |

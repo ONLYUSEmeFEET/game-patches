@@ -2,6 +2,15 @@
 
 An Atari Jaguar **6 MiB flat** (`.j64`, real-hardware compatible, BPS-only) quality-of-life, navigation, replayability, and performance overhaul of **Alien vs. Predator** by **AJ Ryan (@ONLYUSEmeFEET)**.
 
+## Screenshots
+| Title Screen (`DX`) | Main-Menu `DX OPTIONS` |
+| :---: | :---: |
+| ![Title Screen](screenshots/title_screen.png) | ![DX Options Menu](screenshots/dx_options_menu.png) |
+
+| Marine – Compact "Turbo" Viewport + Randomizer | Predator – Per-Floor CRY Tinting + Fixed Automap |
+| :---: | :---: |
+| ![Marine Compact View](screenshots/marine_compact_view.png) | ![Predator Floor Colors and Automap](screenshots/predator_floor_colors_automap.png) |
+
 ## Features
 - **Custom Title Screen DX Logo:** True-color Jaguar 16-bit RGB16 (`R5B5G6`) **DX** emblem revealed right alongside the title credits after the Predator intro animation.
 - **Native Main-Menu `DX OPTIONS`:** Configure all 6 toggleable DX options (`RANDOMIZER`, `PERMADEATH`, `MAP MODE`, `FLOOR CLR`, `FRAME CAP`, `COMPACT VW`) + `SAVE AND EXIT` on a single clean non-scrolling screen in AVP's native glowing menu font, persisted automatically to the stock 128-byte 93C46 EEPROM without breaking existing 3-slot save files.
