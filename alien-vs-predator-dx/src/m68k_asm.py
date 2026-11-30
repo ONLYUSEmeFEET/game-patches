@@ -658,6 +658,9 @@ class M68kAsm:
     def bmi_w(self, target: str) -> None:
         self._bcc_w(0x6B00, target)
 
+    def bsr_w(self, target: str) -> None:
+        self._bcc_w(0x6100, target)
+
     def bpl_w(self, target: str) -> None:
         self._bcc_w(0x6A00, target)
 

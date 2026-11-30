@@ -164,14 +164,35 @@ def _emit_xorshift16(a: M68kAsm, state_dn: int, tmp_dn: int) -> None:
 
 
 def assemble_dx_randomizer_corpses() -> bytes:
-    """$00C01600: Hook 16 — Softlock-proof seeded corpse/keycard shuffle into $0004F100."""
+    """$00C01600: Hook 16 — Softlock-proof seeded corpse/keycard shuffle into $0004F100.
+
+    When OPT_RANDOMIZER is ON:
+      - Upgrades floor ammo IDs 12/15/16/25 in AVP_ITEM_TABLE ($2445E) to grant the
+        actual Marine weapon + ammo (or ammo refill if already owned).
+      - Upgrades ammo-only corpse drops (classes 12, 14, 17, 19) into seeded random
+        Marine weapons + ammo (Shotgun/15, Pulse Rifle/60, Flamethrower/25, Smartgun/40).
+      - Pins Level 3 entry[0] (Marine starting drop outside brig) to always be a seeded
+        random Marine weapon + ammo.
+    When OPT_RANDOMIZER is OFF:
+      - Restores AVP_ITEM_TABLE ($2445E) to vanilla ammo-only classes.
+    """
     a = M68kAsm(SLOT_RAND_CORPSES)
     a.btst_imm_abs_l(1, DX_FLAGS_HI)            # bit 9 = OPT_RANDOMIZER
     a.bne_s("do_rand")
+    # Restore vanilla floor ammo classes in $2445E
+    a.move_l_imm_abs_l(0x00130014, AVP_ITEM_TABLE + 12 * 4)   # id 12: Smartgun ammo (19, 20)
+    a.move_w_imm_abs_l(0x0011, AVP_ITEM_TABLE + 15 * 4)       # id 15: Flame ammo (17)
+    a.move_w_imm_abs_l(0x000E, AVP_ITEM_TABLE + 16 * 4)       # id 16: Pulse ammo (14)
+    a.move_w_imm_abs_l(0x000C, AVP_ITEM_TABLE + 25 * 4)       # id 25: Shotgun ammo (12)
     a.move_l_an_abs_l(0, AVP_CORPSE_PTR)        # displaced instruction from $00F846
     a.rts()
 
     a.label("do_rand")
+    # Upgrade floor ammo IDs 12/15/16/25 in $2445E to weapon + ammo (auto-refills if owned)
+    a.move_l_imm_abs_l(0x00120028, AVP_ITEM_TABLE + 12 * 4)   # id 12: Smartgun (18, 40)
+    a.move_w_imm_abs_l(0x0010, AVP_ITEM_TABLE + 15 * 4)       # id 15: Flamethrower (16, 25)
+    a.move_w_imm_abs_l(0x000D, AVP_ITEM_TABLE + 16 * 4)       # id 16: Pulse Rifle (13, 60)
+    a.move_w_imm_abs_l(0x000B, AVP_ITEM_TABLE + 25 * 4)       # id 25: Shotgun (11, 15)
     a.movem_l_to_sp([0, 1, 2, 3, 4, 5, 6], [0, 1, 2, 3])
     # 1. Copy active level's table from (a0) to DX_CORPSE_BUF ($4F100), counting entries in d4 (max 31)
     a.lea_abs_l(DX_CORPSE_BUF, 1)
@@ -204,6 +225,27 @@ def assemble_dx_randomizer_corpses() -> bytes:
     a.bne_s("seed_ok")
     a.move_w_imm_dn(0xACE1, 5)
     a.label("seed_ok")
+
+    # 2b. Convert ammo-only corpse drops (class 12/14/17/19) into seeded random Marine weapons + ammo
+    a.lea_abs_l(DX_CORPSE_BUF, 2)
+    a.move_w_dn_dn(4, 3)
+    a.subq_w_dn(1, 3)                           # d3 = count - 1 for dbra
+    a.label("upg_loop")
+    a.move_w_disp_an_dn(4, 2, 0)                # d0 = entry.class
+    a.cmpi_w_dn(12, 0)
+    a.beq_s("upg_weap")
+    a.cmpi_w_dn(14, 0)
+    a.beq_s("upg_weap")
+    a.cmpi_w_dn(17, 0)
+    a.beq_s("upg_weap")
+    a.cmpi_w_dn(19, 0)
+    a.bne_s("upg_next")
+    a.label("upg_weap")
+    a.bsr_w("pick_weap")
+    a.move_l_dn_disp_an(0, 4, 2)
+    a.label("upg_next")
+    a.addq_l_an(8, 2)
+    a.dbra(3, "upg_loop")
 
     # 3. Fisher-Yates shuffle of (item_class, item_param) across non-keycard entries (class > 10)
     # Outer loop: i = count - 1 down to 1 (d4 = i)
@@ -254,34 +296,17 @@ def assemble_dx_randomizer_corpses() -> bytes:
 
     # 4. Level-specific guarantees:
     #    Level 3 (Marine start): entry[0] at (36,9) is ALWAYS a seeded random Marine weapon
-    #      (Shotgun/15, Pulse Rifle/60, Flamethrower/25, or Smartgun/20).
+    #      (Shotgun/15, Pulse Rifle/60, Flamethrower/25, or Smartgun/40).
     #    Level 14: 50% safe Tier-0 swap entry[20] <-> entry[21].
     a.label("tier0_swap")
-    _emit_xorshift16(a, 5, 6)
     a.cmpi_w_abs_l(3, AVP_CUR_LEVEL)
     a.bne_s("chk_lvl14")
-    a.move_w_dn_dn(5, 0)
-    a.andi_w_dn(3, 0)                           # 0..3
-    a.bne_s("mw_1")
-    a.move_l_imm_dn(0x000B000F, 3)              # Shotgun (class 11, 15 shells)
-    a.bra_s("mw_store")
-    a.label("mw_1")
-    a.cmpi_w_dn(1, 0)
-    a.bne_s("mw_2")
-    a.move_l_imm_dn(0x000D003C, 3)              # Pulse Rifle (class 13, 60 rounds)
-    a.bra_s("mw_store")
-    a.label("mw_2")
-    a.cmpi_w_dn(2, 0)
-    a.bne_s("mw_3")
-    a.move_l_imm_dn(0x00100019, 3)              # Flamethrower (class 16, 25 fuel)
-    a.bra_s("mw_store")
-    a.label("mw_3")
-    a.move_l_imm_dn(0x00120014, 3)              # Smartgun (class 18, 20 rounds)
-    a.label("mw_store")
-    a.move_l_dn_disp_an(3, 4, 1)                # buf[0].(class, param) = random Marine weapon
+    a.bsr_w("pick_weap")
+    a.move_l_dn_disp_an(0, 4, 1)                # buf[0].(class, param) = random Marine weapon
     a.bra_s("done")
 
     a.label("chk_lvl14")
+    _emit_xorshift16(a, 5, 6)
     a.btst_imm_dn(0, 5)
     a.beq_s("done")
     a.cmpi_w_abs_l(14, AVP_CUR_LEVEL)
@@ -294,6 +319,28 @@ def assemble_dx_randomizer_corpses() -> bytes:
 
     a.label("done")
     a.movem_l_from_sp([0, 1, 2, 3, 4, 5, 6], [0, 1, 2, 3])
+    a.rts()
+
+    # Local helper: steps Xorshift16 d5 (scratch d6), returns packed (class, param) in d0.l
+    a.label("pick_weap")
+    _emit_xorshift16(a, 5, 6)
+    a.move_w_dn_dn(5, 0)
+    a.andi_w_dn(3, 0)
+    a.bne_s("mw_1")
+    a.move_l_imm_dn(0x000B000F, 0)              # Shotgun (class 11, 15 shells)
+    a.rts()
+    a.label("mw_1")
+    a.cmpi_w_dn(1, 0)
+    a.bne_s("mw_2")
+    a.move_l_imm_dn(0x000D003C, 0)              # Pulse Rifle (class 13, 60 rounds)
+    a.rts()
+    a.label("mw_2")
+    a.cmpi_w_dn(2, 0)
+    a.bne_s("mw_3")
+    a.move_l_imm_dn(0x00100019, 0)              # Flamethrower (class 16, 25 fuel)
+    a.rts()
+    a.label("mw_3")
+    a.move_l_imm_dn(0x00120028, 0)              # Smartgun (class 18, 40 rounds)
     a.rts()
     return a.finish(512)
 

@@ -39,6 +39,7 @@ AVP's main 68000 executable is **gzip-compressed in ROM** and decompressed into 
 ## 4. Code & Data Caves (With Provenance)
 | File Offset Range | CPU Address Range | Kind | Capacity | Provenance | Purpose |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `0x000000..0x00028A` | `$800000..$80028A` | data | `651 B` | Atari `jagcrypt` RSA-519 / big-endian MD5 signature (`src/jag_sign.py`) | Real-hardware Jaguar BIOS boot signature (`$8002C0..$C00000`) |
 | `0x0020A6..0x0020AB` | `$8020A6..$8020AB` | hook | `6 B` | Disassembled boot stub (`jmp $8000.l`) | Boot redirect to `$C00000` DX init/patcher |
 | `0x400000..0x5FFFFF` | `$C00000..$DFFFFF` | cave | `2 MiB` | Flat 6 MiB Jaguar cartridge expansion | DX boot patcher, 68k hooks, CRY LUTs, UI, minimap |
 

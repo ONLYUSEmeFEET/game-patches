@@ -14,6 +14,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 sys.path.insert(0, str(PROJECT_DIR / "src"))
 
 from jag_cry import encode_rgba_png_to_jag_rgb16
+from jag_sign import JAG_SIG_LENGTH, JAG_SIG_OFFSET, sign_jaguar_rom, verify_jaguar_signature
 from m68k_asm import verify_with_capstone
 from patchkit import (
     assert_and_patch,
@@ -95,7 +96,7 @@ from phase3_cave import (
     build_patch_table_v3,
 )
 
-VERSION = "1.0"
+VERSION = "1.0.1"
 EXPECTED_SRC_CRC32 = "DC187F82"
 EXPECTED_SRC_SIZE = 0x400000  # 4 MiB headered .j64
 EXPANDED_ROM_SIZE = 0x600000  # 6 MiB flat ($800000-$DFFFFF)
@@ -256,6 +257,7 @@ def main() -> int:
 
     # 0. Assert original DRAM bytes inside unpacked retail gzip chunks before patching
     verify_unpacked_dram_hooks(base)
+    verify_jaguar_signature(base)
 
     base_padded = base + (b"\xFF" * (EXPANDED_ROM_SIZE - len(base)))
     rom = bytearray(base_padded)
@@ -272,6 +274,14 @@ def main() -> int:
     # 2. Inject DX expansion cave at $C00000 (file offset 0x400000)
     cave = build_dx_cave(dump_asm=args.dump_asm)
     rom[CAVE_FILE_OFFSET : CAVE_FILE_OFFSET + len(cave)] = cave
+
+    # 2b. Re-sign 0x0000..0x028A with Atari Jaguar RSA-519 / big-endian MD5 for real-hardware BIOS.
+    #     Use the retail 4 MiB window ($008002C0..$00C00000) so the GPU MD5 loop matches retail AvP's
+    #     exact boot timing and never exceeds the Jaguar Boot ROM timeout or 4 MiB boot-time mapping.
+    sig = sign_jaguar_rom(rom, hash_end_offset=EXPECTED_SRC_SIZE)
+    rom[JAG_SIG_OFFSET : JAG_SIG_OFFSET + JAG_SIG_LENGTH] = sig
+    sig_start, sig_end = verify_jaguar_signature(rom)
+    print(f"Jaguar Boot Signature: VALID (${sig_start:08X}..${sig_end:08X}, 651 B RSA/MD5)")
 
     # 3. Diff gate against allowed_ranges.json
     report = verify_diff(

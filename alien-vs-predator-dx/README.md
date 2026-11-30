@@ -1,4 +1,4 @@
-# Alien vs. Predator DX (v1.0)
+# Alien vs. Predator DX (v1.0.1)
 
 An Atari Jaguar **6 MiB flat** (`.j64`, real-hardware compatible, BPS-only) quality-of-life, navigation, replayability, and performance overhaul of **Alien vs. Predator** by **AJ Ryan (@ONLYUSEmeFEET)**.
 
@@ -25,7 +25,7 @@ An Atari Jaguar **6 MiB flat** (`.j64`, real-hardware compatible, BPS-only) qual
   - **Fixed North-Up Automap (`MAP MODE: FIX / ROT`):** Lock the built-in automap (Keypad `8`) to Fixed North-Up instead of spinning with the camera.
   - **Per-Floor Colored Corridor Walls (`FLOOR CLR`):** Clamped CRY chroma LUTs tint 3D corridor walls per sublevel on load while preserving lighting intensity and door/sign decals.
 - **Replayability Modes (Main Menu):**
-  - **Softlock-Proof Seeded Randomizer (`RANDOMIZER`):** Deterministic per-run 16-bit seed (saved per EEPROM slot, displayed as `SEED: XXXX` in-game) shuffles floor pickups and non-keycard corpse drops without ever softlocking security cards, and guarantees the Marine's starting weapon spawn in front of the brig is always a seeded random Marine weapon (Shotgun, Pulse Rifle, Flamethrower, or Smartgun) with starting ammo.
+  - **Softlock-Proof Seeded Randomizer (`RANDOMIZER`):** Deterministic per-run 16-bit seed (saved per EEPROM slot, displayed as `SEED: XXXX` in-game) shuffles floor pickups and non-keycard corpse drops without ever softlocking security cards, guarantees the Marine's starting weapon spawn in front of the brig is always a seeded random Marine weapon (Shotgun, Pulse Rifle, Flamethrower, or Smartgun) with starting ammo, and upgrades Marine ammo drops into weapon + ammo drops (automatically refilling ammo if already owned) so you never starve for ammo on early floors.
   - **Roguelike Permadeath (`PERMADEATH`):** Permanently wipes your active EEPROM save slot on true death (ignores Alien cocoon respawns and victory).
 - **Real-Hardware Performance Options:**
   - **Frame-Rate Cap (`FRAME CAP`):** Live `STOCK` / `15` / `20` / `UNCAP` pacing via native `AVP_VBCOUNT`.
@@ -39,13 +39,19 @@ An Atari Jaguar **6 MiB flat** (`.j64`, real-hardware compatible, BPS-only) qual
 - **Predator Heal:** Hold **`5`** (Medi-Comp).
 - **Soft Reset:** Hold **`*` + `#`**.
 
+## Changelog
+- **v1.0.1:**
+  - **Real Atari Jaguar BIOS / Hardware Boot Fix:** Re-signed the 651-byte Atari Jaguar RSA-519 / big-endian MD5 boot header (`0x0000..0x028A`) over the retail 4 MiB boot window (`$008002C0..$00C00000`) so the ROM boots cleanly past the Jaguar roar on real hardware and real-BIOS emulators with no red screen.
+  - **Marine Randomizer Ammo Balance:** Upgraded Marine ammo-only corpse drops and floor ammo pickups (`$2445E` IDs `12/15/16/25`) into weapon + ammo drops (with Smartgun starting ammo increased to `40`), automatically refilling ammo if you already own that weapon.
+- **v1.0:** Initial release.
+
 ## Verified Checksums
-Apply [`Alien vs Predator DX v1.0.bps`](Alien%20vs%20Predator%20DX%20v1.0.bps) (`2,097,191` B, Patch CRC32 `055CA7F8`) to a clean 4 MiB `.j64` ROM using [Flips](https://www.romhacking.net/utilities/1040/) or [RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/).
+Apply [`Alien vs Predator DX v1.0.1.bps`](Alien%20vs%20Predator%20DX%20v1.0.1.bps) (`2,097,844` B, Patch CRC32 `2DB75552`) to a clean 4 MiB `.j64` ROM using [Flips](https://www.romhacking.net/utilities/1040/) or [RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/).
 
 | File | Size | CRC32 | MD5 | SHA-1 |
 | :--- | :--- | :--- | :--- | :--- |
 | **Source:** `Alien vs Predator (World).j64` | `4,194,304` B | `DC187F82` | `96BC77CFD1B2DF85B5E6AE05594E74B0` | `FD8C89250EBC1E403838B2E589D1F69E3FE2FE02` |
-| **Patched:** `Alien vs Predator DX.j64` (v1.0) | `6,291,456` B | `B42469C7` | `25D5748A9C37B746811E4DB3AE27704F` | `D7413CE578FCB4A506A4969A6807E5BBE89B63C4` |
+| **Patched:** `Alien vs Predator DX.j64` (v1.0.1) | `6,291,456` B | `DECDD5A9` | `F080763660ABC94352C905DCCD3A7FC0` | `A731A7DB1A7626DC2FBEA0AAC69C16FFEAD01848` |
 
 ## Building from Source
 Place the clean source ROM at `roms/Alien vs Predator (World).j64` and run:
