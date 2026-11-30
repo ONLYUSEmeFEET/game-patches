@@ -1,0 +1,16 @@
+{
+  "ranges": [
+    {
+      "start": "0x0020A6",
+      "end": "0x0020AB",
+      "label": "hook_boot_jmp_to_dx_cave",
+      "kind": "hook"
+    },
+    {
+      "start": "0x400000",
+      "end": "0x5FFFFF",
+      "label": "dx_6mib_expansion_cave",
+      "kind": "cave"
+    }
+  ]
+}

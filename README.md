@@ -10,6 +10,7 @@ A collection of retro console ROM hacks, patches (`.bps` / `.ips`), build script
 
 | Patch | System | Folder | Formats | Official Page |
 | :--- | :--- | :--- | :--- | :--- |
+| **Alien vs. Predator DX v1.0** | Atari Jaguar | [`alien-vs-predator-dx/`](alien-vs-predator-dx/) | `.bps` | *Ready for Release* |
 | **Rampage: World Tour Unleashed 64 v1.1** | Nintendo 64 | [`rampage-n64-unleashed/`](rampage-n64-unleashed/) | `.bps` | *Ready for Release* |
 | **Godzilla: Domination! DX v1.0** | Game Boy Advance | [`godzilla-domination-dx/`](godzilla-domination-dx/) | `.bps` | *Ready for Release* |
 | **Gojira: Kaijuu Dairantou Advance (English) v1.0** | Game Boy Advance | [`gojira-advance-en/`](gojira-advance-en/) | `.bps` | *Ready for Release* |
