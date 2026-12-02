@@ -72,13 +72,15 @@ Inside **Options**, press **`Select`**, **`L`**, or **`R`** to flip between Stan
 
 ---
 
-## What's New in v1.0
-- **Custom Mode 12-Fighter Random Select (`RANDOM` / `?`)**: Cycle past `MEGALON-01` to select `RANDOM` on any player slot (`P1`–`P4`); resolves secretly across all 12 fighters on match start (mirror matches allowed).
-- **New Custom Mode Stage — Nighttime Tokyo (`Tokyo 1`) + 8-Stage `Random`**: Appended right after the 7 vanilla stages in Custom Mode (`Tokyo 2..Nova-b`, `Tokyo 1`, `Random`). `Tokyo 1` transforms Tokyo into a midnight metropolis with a deep indigo sky, moonlit streets, glowing warm-yellow lit skyscraper windows, and original Tokyo BGM.
-- **Live DX Stat Bars & Unified Story Mode DX Stats**: Pressing `Select` on Single-Player Monster Select now live-updates the **Power** (HP) and **Speed** bars to reflect each DX variant's real trade-offs—and those DX HP & Speed stats now apply in Story Mode battles too.
-- **All 12 Unique Big Domination-Font Nameplates**: Every fighter—including `GODZILLA '03`, `MOTHRA '03`, `KIRYU™`, and all 6 DX variants—now has its own unique distressed Domination-font nameplate across Monster Select and 2P Giant VS.
-- **Dynamic Story Mode Dialogue Names**: Connie Matsu's GWN broadcasts, mid-stage briefings, and victory endings now call Kiryu `KIRYU` and dynamically update to `GODZILLA '99`, `MECHA-GHIDORAH`, `FIRE RODAN`, `MECHAGODZILLA`, `MOTHRA '92`, or `MEGALON-01` when playing as a DX variant, cleanly re-wrapped to fit the dialogue box.
-- **Refined 69-Frame Mini Mecha-King Ghidorah & 4P Shadow MKG Portrait**: Warm titanium center head/neck/chest cuirass, exact emerald eye & chest gem, crimson red organic eyes, metal-lined bronze-gold solar wings, and the official 2P Giant VS Shadow MKG silhouette in 3P/4P VS.
+## Changelog
+- **v1.0:**
+  - **Custom Mode 12-Fighter Random Select (`RANDOM` / `?`):** Cycle past `MEGALON-01` to select `RANDOM` on any player slot (`P1`–`P4`); resolves secretly across all 12 fighters on match start (mirror matches allowed).
+  - **New Custom Mode Stage – Nighttime Tokyo (`Tokyo 1`) + 8-Stage `Random`:** Appended right after the 7 vanilla stages in Custom Mode (`Tokyo 2..Nova-b`, `Tokyo 1`, `Random`). `Tokyo 1` transforms Tokyo into a midnight metropolis with a deep indigo sky, moonlit streets, glowing warm-yellow lit skyscraper windows, and original Tokyo BGM.
+  - **Live DX Stat Bars & Unified Story Mode DX Stats:** Pressing `Select` on Single-Player Monster Select now live-updates the **Power** (HP) and **Speed** bars to reflect each DX variant's real trade-offs, and those DX HP & Speed stats now apply in Story Mode battles too.
+  - **All 12 Unique Big Domination-Font Nameplates:** Every fighter – including `GODZILLA '03`, `MOTHRA '03`, `KIRYU™`, and all 6 DX variants – now has its own unique distressed Domination-font nameplate across Monster Select and 2P Giant VS.
+  - **Dynamic Story Mode Dialogue Names:** Connie Matsu's GWN broadcasts, mid-stage briefings, and victory endings now call Kiryu `KIRYU` and dynamically update to `GODZILLA '99`, `MECHA-GHIDORAH`, `FIRE RODAN`, `MECHAGODZILLA`, `MOTHRA '92`, or `MEGALON-01` when playing as a DX variant, cleanly re-wrapped to fit the dialogue box.
+  - **Refined 69-Frame Mini Mecha-King Ghidorah & 4P Shadow MKG Portrait:** Warm titanium center head/neck/chest cuirass, exact emerald eye & chest gem, crimson red organic eyes, metal-lined bronze-gold solar wings, and the official 2P Giant VS Shadow MKG silhouette in 3P/4P VS.
+- **v0.9:** Initial release (full English localization of `AG4J`, Japanese-exclusive Survival & Adrenaline modes preserved, 12-fighter independent Custom Mode roster with true mirror matches, per-monster `Select` switcher, and DX Regional Options menu for `1P TAG`, `BONUS`, and `STAGE`).
 
 ---
 

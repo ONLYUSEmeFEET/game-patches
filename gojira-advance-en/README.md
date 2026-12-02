@@ -25,6 +25,9 @@ This patch ports the official English script and localized UI graphics from *God
 | :---: | :---: | :---: |
 | ![Monster Select Kiryu](screenshots/04_monster_select_kiryu.png) | ![Story Mode Kiryu News](screenshots/05_story_kiryu_news.png) | ![Battle HUD Kiryu](screenshots/06_battle_kiryu_hud.png) |
 
+## Changelog
+- **v1.0:** Initial release (full 493-line English script & UI translation of `AG4J`, Kiryu localization across menus/dialogue/HUD, USA script typo fixes, preserved Japanese 3D title screen with English `GODZILLA` subtitle, pure 4 MB zero-ASM patch).
+
 ## Verified Checksums
 
 | File | Size | CRC32 | MD5 | SHA-1 |
