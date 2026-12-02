@@ -140,7 +140,7 @@ def assemble_dx_roguelike_death() -> bytes:
 
     a.label("done")
     a.movem_l_from_sp([0, 1, 2, 3, 4], [0])
-    a.clr_w_abs_l(REG_JAG_BG)                   # restore BG=$0000 before RGB16 Game Over / Title
+    a.move_w_imm_abs_l(0, REG_JAG_BG)           # restore BG=$0000 (avoid 68k clr.w dummy read)
     a.clr_l_abs_l(AVP_GAMEOVER_FLAG)            # displaced instruction from $00C3D8
     a.rts()
     return a.finish(128)

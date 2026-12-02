@@ -306,6 +306,16 @@ class M68kAsm:
         self.w(0x0880 | dn)
         self.w(bit)
 
+    def bclr_imm_abs_l(self, bit: int, addr: int) -> None:
+        self.w(0x08B9)
+        self.w(bit)
+        self.l(addr)
+
+    def ori_b_imm_abs_l(self, imm: int, addr: int) -> None:
+        self.w(0x0039)
+        self.w(imm & 0xFF)
+        self.l(addr)
+
     # --- Arithmetic / Logic / Compare ---
     def addq_w_abs_l(self, imm: int, addr: int) -> None:
         assert 1 <= imm <= 8

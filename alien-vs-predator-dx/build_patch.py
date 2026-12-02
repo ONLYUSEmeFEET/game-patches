@@ -87,16 +87,20 @@ from phase3_cave import (
     SLOT_MM_DOWN_LIM,
     SLOT_MM_OPTIONS,
     SLOT_MM_STRINGS,
+    SLOT_PAUSE_LATCH_CONSUME,
+    SLOT_PAUSE_LATCH_POLL,
     assemble_dx_main_menu_dispatch,
     assemble_dx_main_menu_down_lim,
     assemble_dx_main_menu_options,
     assemble_dx_options_menu_v3,
+    assemble_dx_pause_latch_consume,
+    assemble_dx_pause_latch_poll,
     build_ingame_strings_v3,
     build_main_menu_strings_v3,
     build_patch_table_v3,
 )
 
-VERSION = "1.0.1"
+VERSION = "1.1"
 EXPECTED_SRC_CRC32 = "DC187F82"
 EXPECTED_SRC_SIZE = 0x400000  # 4 MiB headered .j64
 EXPANDED_ROM_SIZE = 0x600000  # 6 MiB flat ($800000-$DFFFFF)
@@ -118,15 +122,23 @@ SUBLEVEL_DELTAS: tuple[tuple[int, int], ...] = (
 
 
 def generate_cry_luts() -> bytes:
-    """Generate 6 x 256-byte clamped CRY chroma lookup tables (1,536 bytes total)."""
+    """Generate 6 x 256-byte saturation-protected CRY chroma LUTs (1,536 bytes total).
+
+    Only neutral/low-saturation steel wall pixels (|C-8| <= 3 and |R-8| <= 3) are tinted;
+    saturated wall signs (CAFETERIA, ELEVATOR, etc.), hazard stripes, and lights pass through
+    unchanged so their original retail colors stay crisp.
+    """
     data = bytearray()
     for delta_c, delta_r in SUBLEVEL_DELTAS:
         for old_cr in range(256):
             c = (old_cr >> 4) & 0x0F
             r = old_cr & 0x0F
-            new_c = max(0, min(15, c + delta_c))
-            new_r = max(0, min(15, r + delta_r))
-            data.append((new_c << 4) | new_r)
+            if abs(c - 8) <= 3 and abs(r - 8) <= 3:
+                new_c = max(0, min(15, c + delta_c))
+                new_r = max(0, min(15, r + delta_r))
+                data.append((new_c << 4) | new_r)
+            else:
+                data.append(old_cr)
     return bytes(data)
 
 
@@ -178,6 +190,8 @@ def build_dx_cave(*, dump_asm: bool = False) -> bytes:
         ("dx_randomizer_corpses", SLOT_RAND_CORPSES, assemble_dx_randomizer_corpses()),
         ("dx_randomizer_floor", SLOT_RAND_FLOOR, assemble_dx_randomizer_floor()),
         ("dx_compact_op_hook", SLOT_COMPACT_OP, assemble_dx_compact_op_hook()),
+        ("dx_pause_latch_poll", SLOT_PAUSE_LATCH_POLL, assemble_dx_pause_latch_poll()),
+        ("dx_pause_latch_consume", SLOT_PAUSE_LATCH_CONSUME, assemble_dx_pause_latch_consume()),
         ("dx_options_menu_v3", SLOT_OPTIONS_V2, options_v3_code),
         ("dx_main_menu_down_lim", SLOT_MM_DOWN_LIM, assemble_dx_main_menu_down_lim()),
         ("dx_main_menu_dispatch", SLOT_MM_DISPATCH, assemble_dx_main_menu_dispatch()),

@@ -14,7 +14,14 @@ from __future__ import annotations
 import struct
 
 from m68k_asm import M68kAsm
-from phase1_cave import DX_FLAGS_ADDR, DX_FLAGS_LO, DramHookSpec
+from phase1_cave import (
+    AVP_CUR_WEAPNO,
+    AVP_NEW_WEAPNO,
+    AVP_NEW_WEAPS,
+    DX_FLAGS_ADDR,
+    DX_FLAGS_LO,
+    DramHookSpec,
+)
 from phase2a_cave import (
     AVP_JOY_EDGE_B0,
     AVP_JOY_EDGE_B1,
@@ -49,11 +56,25 @@ from phase2c_cave import (
     REG_JAG_BG,
 )
 
-# Phase 3 Cave Slots ($00C04000..$00C04FFF)
-SLOT_MM_STRINGS = 0x00C04000        # 0x404000..0x40427F (640 B: 5-item main menu + 11 option rows)
-SLOT_MM_DOWN_LIM = 0x00C04280       # 0x404280..0x4042BF (64 B)
-SLOT_MM_DISPATCH = 0x00C042C0       # 0x4042C0..0x40433F (128 B)
-SLOT_MM_OPTIONS = 0x00C04340        # 0x404340..0x404FFF (3,264 B)
+# Phase 3 / v1.1 Cave Slots
+SLOT_PAUSE_LATCH_POLL = 0x00C01A00    # 0x401A00..0x401A5F (96 B)
+SLOT_PAUSE_LATCH_CONSUME = 0x00C01A60 # 0x401A60..0x401AFF (160 B)
+SLOT_MM_STRINGS = 0x00C04000          # 0x404000..0x40427F (640 B: 5-item main menu + 8 option rows)
+SLOT_MM_DOWN_LIM = 0x00C04280         # 0x404280..0x4042BF (64 B)
+SLOT_MM_DISPATCH = 0x00C042C0         # 0x4042C0..0x40433F (128 B)
+SLOT_MM_OPTIONS = 0x00C04340          # 0x404340..0x404FFF (3,264 B)
+
+# v1.1 Custom DRAM ($0004F01A..$0004F01B, zeroed at boot by dx_boot_init_v3)
+DX_PAUSE_LATCH = 0x0004F01A           # u8: 1 when fresh Pause press latched during FlipScreen VBlank
+DX_PAUSE_PREV = 0x0004F01B            # u8: previous Pause pressed state (1=held, 0=released)
+
+# v1.1 Retail DRAM & Hardware addresses
+AVP_JOY_EDGE = 0x0002EE60             # u32: active-LOW newly pressed P1 buttons
+AVP_JOY_HELD_B0 = 0x0002EE68          # u8: top byte of AVP_JOY_HELD (bit 4 = u32 bit 28 = PAUSE)
+AVP_AMMO_TABLE = 0x0002F214           # 4 x 16-byte weapon ammo structs: 0(a0)=cur, 2(a0)=max
+AVP_FLIP_WAIT = 0x0002F53F            # u8: cleared by gameplay VBlank when AVP_VBCOUNT elapsed
+REG_JOYSTICK = 0x00F14000             # u16 write: joypad matrix row select (#$81FE = Pause row)
+REG_JOYBUTS = 0x00F14002              # u16 read: bit 0 = Pause (active-LOW)
 
 # Retail Main Menu DRAM variables & routines
 MM_OVERLAY_FB = 0x0004BE18          # u32: 320x280 overlay framebuffer ptr
@@ -99,6 +120,18 @@ PHASE3_DRAM_HOOKS: tuple[DramHookSpec, ...] = (
         expected=bytes.fromhex("0CB9000000040004BF54"),
         replacement=bytes.fromhex("4EB900C042C04E714E71"),
     ),
+    DramHookSpec(
+        label="hook_dram_pause_latch_poll",
+        dram_addr=0x0000D400,
+        expected=bytes.fromhex("4A390002F53F"),
+        replacement=bytes.fromhex("4EB900C01A00"),
+    ),
+    DramHookSpec(
+        label="hook_dram_pause_latch_consume",
+        dram_addr=0x0000CA42,
+        expected=bytes.fromhex("2A390002EE60"),
+        replacement=bytes.fromhex("4EB900C01A60"),
+    ),
 )
 
 ALL_DRAM_HOOKS_V3: tuple[DramHookSpec, ...] = ALL_DRAM_HOOKS_V2C + PHASE3_DRAM_HOOKS
@@ -136,22 +169,22 @@ def build_main_menu_strings_v3() -> tuple[bytes, dict[str, int]]:
     for item in main_items:
         buf.extend(item)
 
-    # 2. Individual double-null-terminated strings for 7-row Main-Menu DX Options (no scrolling!)
+    # 2. Individual double-null-terminated strings for 7-row Main-Menu DX Options (19-px spacing, no scrolling!)
     rows = {
         "rand_on": "a  RANDOMIZER  ON",
         "rand_off": "a  RANDOMIZER  OFF",
         "perm_on": "a  PERMADEATH  ON",
         "perm_off": "a  PERMADEATH  OFF",
+        "inf_on": "a  INF AMMO    ON",
+        "inf_off": "a  INF AMMO    OFF",
         "map_fix": "a  MAP MODE    FIX",
         "map_rot": "a  MAP MODE    ROT",
         "flr_on": "a  FLOOR CLR   ON",
         "flr_off": "a  FLOOR CLR   OFF",
         "cap_stock": "a  FRAME CAP   STOCK",
-        "cap_15": "a  FRAME CAP   15",
-        "cap_20": "a  FRAME CAP   20",
+        "cap_10": "a  FRAME CAP   10 FPS",
+        "cap_15": "a  FRAME CAP   15 FPS",
         "cap_uncap": "a  FRAME CAP   UNCAP",
-        "cmp_on": "a  COMPACT VW  ON",
-        "cmp_off": "a  COMPACT VW  OFF",
         "exit": "a  SAVE AND EXIT",
     }
     for key, text in rows.items():
@@ -163,6 +196,48 @@ def build_main_menu_strings_v3() -> tuple[bytes, dict[str, int]]:
     if len(buf) > 640:
         raise ValueError(f"Main menu strings ({len(buf)} B) exceed 640 B slot")
     return bytes(buf), addrs
+
+
+def assemble_dx_pause_latch_poll() -> bytes:
+    """$00C01A00: Hook 24 ($0000D400) — 60 Hz race-free Pause edge latch inside FlipScreen."""
+    a = M68kAsm(SLOT_PAUSE_LATCH_POLL)
+    a.move_w_dn_to_sp(0)
+    a.move_w_imm_abs_l(0x81FE, REG_JOYSTICK)    # select Pause/A/D-pad row
+    a.move_w_abs_l_dn(REG_JOYBUTS, 0)           # bit 0 = Pause (active-LOW)
+    a.btst_imm_dn(0, 0)
+    a.bne_s("pause_rel")
+    a.tst_b_abs_l(DX_PAUSE_PREV)
+    a.bne_s("done")                             # already held -> don't re-latch
+    a.move_b_imm_abs_l(1, DX_PAUSE_PREV)
+    a.move_b_imm_abs_l(1, DX_PAUSE_LATCH)
+    a.bra_s("done")
+    a.label("pause_rel")
+    a.clr_b_abs_l(DX_PAUSE_PREV)
+    a.label("done")
+    a.move_w_sp_to_dn(0)
+    a.tst_b_abs_l(AVP_FLIP_WAIT)                # displaced $0000D400 (sets CCR Z for bne $D3FC)
+    a.rts()
+    return a.finish(96)
+
+
+def assemble_dx_pause_latch_consume() -> bytes:
+    """$00C01A60: Hook 25 ($0000CA42) — Feed latched 60 Hz Pause edge into PauseCheck safely."""
+    a = M68kAsm(SLOT_PAUSE_LATCH_CONSUME)
+    a.move_l_abs_l_dn(AVP_JOY_EDGE, 5)          # displaced $0000CA42
+    a.tst_b_abs_l(DX_PAUSE_LATCH)
+    a.beq_s("chk_entering")
+    a.clr_b_abs_l(DX_PAUSE_LATCH)
+    a.bclr_imm_dn(28, 5)                        # inject active-LOW Pause newly-pressed edge
+    a.bclr_imm_abs_l(4, AVP_JOY_HELD_B0)        # mark Pause held in $2EE68 so Pause loop doesn't immediately unpause
+    a.label("chk_entering")
+    a.btst_imm_dn(28, 5)
+    a.bne_s("done")
+    # Entering Pause (via latch or retail $2EE60): set DX_PAUSE_PREV=1 so holding Pause across unpause won't re-pause
+    a.move_b_imm_abs_l(1, DX_PAUSE_PREV)
+    a.clr_b_abs_l(DX_PAUSE_LATCH)
+    a.label("done")
+    a.rts()
+    return a.finish(160)
 
 
 def assemble_dx_main_menu_down_lim() -> bytes:
@@ -199,20 +274,21 @@ def assemble_dx_main_menu_dispatch() -> bytes:
 
 
 def assemble_dx_main_menu_options(mm_addrs: dict[str, int]) -> bytes:
-    """$00C04340: Clean 7-row native Main-Menu DX Options screen (Y=98..222, zero scrolling!).
+    """$00C04340: Clean 7-row native Main-Menu DX Options screen (Y=98..228, 19-px spacing, zero scrolling!).
 
+    COMPACT VW lives in the in-game (*) DX Options menu only (OFF by default).
     Rows (0..6):
       0: RANDOMIZER (bit 9)
       1: PERMADEATH (bit 10)
-      2: MAP MODE (bit 2)
-      3: FLOOR CLR (bit 3)
-      4: FRAME CAP (bits 11-12)
-      5: COMPACT VW (bit 14)
+      2: INF AMMO (bit 0)
+      3: MAP MODE (bit 2)
+      4: FLOOR CLR (bit 3)
+      5: FRAME CAP (bits 11-12: STOCK / 10 FPS / 15 FPS / UNCAP)
       6: SAVE AND EXIT
     """
     NUM_ROWS = 7
     START_Y = 98
-    STEP_Y = 18
+    STEP_Y = 19
     TEXT_X = 36
 
     a = M68kAsm(SLOT_MM_OPTIONS)
@@ -221,7 +297,7 @@ def assemble_dx_main_menu_options(mm_addrs: dict[str, int]) -> bytes:
     a.clr_b_abs_l(DX_MENU_DIRTY)
     a.jsr_abs_l(FN_MM_WAIT_REL)                 # wait for A/B/C release before entering
 
-    # --- Redraw all 7 rows cleanly inside Y=98..222 on $4BE18 ---
+    # --- Redraw all 7 rows cleanly inside Y=98..228 on $4BE18 ---
     a.label("redraw")
     a.movea_l_abs_l_an(MM_OVERLAY_FB, 0)
     a.move_l_imm_dn(0x118, 6)
@@ -245,32 +321,30 @@ def assemble_dx_main_menu_options(mm_addrs: dict[str, int]) -> bytes:
 
     _draw_bool(1, DX_FLAGS_HI, "rand_on", "rand_off", "d0")
     _draw_bool(2, DX_FLAGS_HI, "perm_on", "perm_off", "d1")
-    _draw_bool(2, DX_FLAGS_LO, "map_fix", "map_rot", "d2")
-    _draw_bool(3, DX_FLAGS_LO, "flr_on", "flr_off", "d3")
+    _draw_bool(0, DX_FLAGS_LO, "inf_on", "inf_off", "d2")
+    _draw_bool(2, DX_FLAGS_LO, "map_fix", "map_rot", "d3")
+    _draw_bool(3, DX_FLAGS_LO, "flr_on", "flr_off", "d4")
 
-    # Row 4: FRAME CAP (bits 11-12)
+    # Row 5: FRAME CAP (bits 11-12)
     a.move_w_abs_l_dn(DX_FLAGS_ADDR, 0)
     a.lsr_w_imm_dn(8, 0)
     a.lsr_w_imm_dn(3, 0)
     a.andi_w_dn(3, 0)
     a.move_l_imm_abs_l(mm_addrs["cap_stock"], MM_TEXT_PTR)
     a.tst_w_dn(0)
-    a.beq_s("d4_go")
-    a.move_l_imm_abs_l(mm_addrs["cap_15"], MM_TEXT_PTR)
+    a.beq_s("d5_go")
+    a.move_l_imm_abs_l(mm_addrs["cap_10"], MM_TEXT_PTR)
     a.cmpi_w_dn(1, 0)
-    a.beq_s("d4_go")
-    a.move_l_imm_abs_l(mm_addrs["cap_20"], MM_TEXT_PTR)
+    a.beq_s("d5_go")
+    a.move_l_imm_abs_l(mm_addrs["cap_15"], MM_TEXT_PTR)
     a.cmpi_w_dn(2, 0)
-    a.beq_s("d4_go")
+    a.beq_s("d5_go")
     a.move_l_imm_abs_l(mm_addrs["cap_uncap"], MM_TEXT_PTR)
-    a.label("d4_go")
+    a.label("d5_go")
     a.move_w_dn_to_sp(4)
     a.jsr_abs_l(FN_MM_DRAW_TEXT)
     a.move_w_sp_to_dn(4)
     a.addi_l_abs_l(STEP_Y, MM_TEXT_Y)
-
-    # Row 5: COMPACT VW (bit 14)
-    _draw_bool(6, DX_FLAGS_HI, "cmp_on", "cmp_off", "d5")
 
     # Row 6: SAVE AND EXIT
     a.move_l_imm_abs_l(mm_addrs["exit"], MM_TEXT_PTR)
@@ -341,8 +415,9 @@ def assemble_dx_main_menu_options(mm_addrs: dict[str, int]) -> bytes:
     toggles = (
         (0, 1, DX_FLAGS_HI, "mt1"),             # RANDOMIZER
         (1, 2, DX_FLAGS_HI, "mt2"),             # PERMADEATH
-        (2, 2, DX_FLAGS_LO, "mt3"),             # MAP MODE
-        (3, 3, DX_FLAGS_LO, "mt4"),             # FLOOR CLR
+        (2, 0, DX_FLAGS_LO, "mt3"),             # INF AMMO (bit 0)
+        (3, 2, DX_FLAGS_LO, "mt4"),             # MAP MODE
+        (4, 3, DX_FLAGS_LO, "mt5"),             # FLOOR CLR
     )
     for ridx, bit, baddr, nxt in toggles:
         if ridx == 0:
@@ -354,9 +429,7 @@ def assemble_dx_main_menu_options(mm_addrs: dict[str, int]) -> bytes:
         a.bra_w("set_dirty")
         a.label(nxt)
 
-    # Row 4: FRAME CAP (bits 11-12)
-    a.cmpi_w_dn(4, 4)
-    a.bne_s("mt5")
+    # Row 5: FRAME CAP (bits 11-12)
     a.move_w_abs_l_dn(DX_FLAGS_ADDR, 0)
     a.move_w_dn_dn(0, 1)
     a.lsr_w_imm_dn(8, 1)
@@ -368,11 +441,6 @@ def assemble_dx_main_menu_options(mm_addrs: dict[str, int]) -> bytes:
     a.andi_w_dn(0xE7FF, 0)
     a.or_w_dn_dn(1, 0)
     a.move_w_dn_abs_l(0, DX_FLAGS_ADDR)
-    a.bra_s("set_dirty")
-
-    # Row 5: COMPACT VW (bit 14 -> $4F000 bit 6)
-    a.label("mt5")
-    a.bchg_imm_abs_l(6, DX_FLAGS_HI)
 
     a.label("set_dirty")
     a.move_b_imm_abs_l(1, DX_MENU_DIRTY)
@@ -400,8 +468,8 @@ def build_ingame_strings_v3() -> tuple[bytes, dict[str, int]]:
         "map_fix": "MAP MODE: FIX",
         "map_rot": "MAP MODE: ROT",
         "cap_stock": "CAP: STOCK",
+        "cap_10": "CAP: 10 FPS",
         "cap_15": "CAP: 15 FPS",
-        "cap_20": "CAP: 20 FPS",
         "cap_uncap": "CAP: UNCAP",
         "cmp_on": "COMPACT VW: ON",
         "cmp_off": "COMPACT VW:OFF",
@@ -441,7 +509,7 @@ def assemble_dx_options_menu_v3(str_addrs: dict[str, int]) -> bytes:
     a = M68kAsm(SLOT_OPTIONS_V2)
     a.movem_l_to_sp([0, 1, 2, 3, 4], [0, 1, 2])
 
-    # 1. Live PERF_FRAME_CAP (bits 11-12 -> AVP_VBCOUNT $0002EEA0)
+    # 1. Live PERF_FRAME_CAP (bits 11-12 -> AVP_VBCOUNT $0002EEA0: 60Hz/N NTSC, 50Hz/N PAL)
     a.move_w_abs_l_dn(DX_FLAGS_ADDR, 0)
     a.lsr_w_imm_dn(8, 0)
     a.lsr_w_imm_dn(3, 0)
@@ -451,16 +519,16 @@ def assemble_dx_options_menu_v3(str_addrs: dict[str, int]) -> bytes:
     a.bra_s("perf_gpu")
     a.label("cap_not_stock")
     a.cmpi_w_dn(1, 0)
-    a.bne_s("cap_not_15")
-    a.move_w_imm_abs_l(5, AVP_VBCOUNT)
+    a.bne_s("cap_not_10")
+    a.move_w_imm_abs_l(6, AVP_VBCOUNT)          # 10 FPS NTSC / 8.3 FPS PAL
     a.bra_s("perf_gpu")
-    a.label("cap_not_15")
+    a.label("cap_not_10")
     a.cmpi_w_dn(2, 0)
     a.bne_s("cap_uncap")
-    a.move_w_imm_abs_l(4, AVP_VBCOUNT)
+    a.move_w_imm_abs_l(4, AVP_VBCOUNT)          # 15 FPS NTSC / 12.5 FPS PAL
     a.bra_s("perf_gpu")
     a.label("cap_uncap")
-    a.move_w_imm_abs_l(2, AVP_VBCOUNT)
+    a.move_w_imm_abs_l(2, AVP_VBCOUNT)          # 30 FPS NTSC / 25 FPS PAL (uncapped)
 
     # 2. Live 3D GPU performance patch: PERF_COMPACT_VIEW (bit 14 -> $4F000 bit 6)
     a.label("perf_gpu")
@@ -470,12 +538,33 @@ def assemble_dx_options_menu_v3(str_addrs: dict[str, int]) -> bytes:
     a.move_w_imm_abs_l(0x8FEE, GPU_WALL_START_COL)
     a.move_w_imm_abs_l(0x0121, GPU_WALL_END_COL)
     a.move_w_imm_abs_l(0x8800, REG_JAG_BG)
-    a.bra_s("cap_done")
+    a.bra_s("chk_inf_ammo")
     a.label("vw_full")
     a.move_w_imm_abs_l(0x4004, GPU_ZBUF_START)
     a.move_w_imm_abs_l(0x8C0E, GPU_WALL_START_COL)
     a.move_w_imm_abs_l(0x0140, GPU_WALL_END_COL)
-    a.clr_w_abs_l(REG_JAG_BG)
+    a.move_w_imm_abs_l(0, REG_JAG_BG)           # write-only BG=$0000 without 68k clr.w dummy read
+
+    # 2b. Live INF AMMO (bit 0 -> DX_FLAGS_LO bit 0): all 4 weapons + infinite ammo (Marine & Predator)
+    a.label("chk_inf_ammo")
+    a.btst_imm_abs_l(0, DX_FLAGS_LO)
+    a.beq_s("cap_done")
+    a.cmpi_w_abs_l(4, AVP_PLAYER_TYPE)          # skip Alien (4)
+    a.beq_s("cap_done")
+    a.ori_b_imm_abs_l(0x1E, AVP_NEW_WEAPS)      # unlock weapons 1..4 while preserving Predator bits 5..6
+    a.tst_w_abs_l(AVP_CUR_WEAPNO)
+    a.bne_s("refill_ammo")
+    a.tst_w_abs_l(AVP_NEW_WEAPNO)
+    a.bne_s("refill_ammo")
+    a.move_w_imm_abs_l(1, AVP_NEW_WEAPNO)       # auto-equip Shotgun on frame 1 if Marine starts unarmed
+    a.label("refill_ammo")
+    a.lea_abs_l(AVP_AMMO_TABLE, 0)              # 4 x 16-byte weapon ammo structs ($2F214..$2F253)
+    a.moveq(3, 1)
+    a.label("ammo_loop")
+    a.move_w_disp_an_dn(2, 0, 2)                # d2.w = max ammo
+    a.move_w_dn_an(2, 0)                        # current ammo = max ammo
+    a.adda_w_imm_an(16, 0)
+    a.dbra(1, "ammo_loop")
 
     # 3. Check menu state; poll joypad while menu is open
     a.label("cap_done")
@@ -618,10 +707,10 @@ def assemble_dx_options_menu_v3(str_addrs: dict[str, int]) -> bytes:
     a.move_l_imm_dn(str_addrs["cap_stock"], 2)
     a.tst_w_dn(0)
     a.beq_w("write_msg")
-    a.move_l_imm_dn(str_addrs["cap_15"], 2)
+    a.move_l_imm_dn(str_addrs["cap_10"], 2)
     a.cmpi_w_dn(1, 0)
     a.beq_w("write_msg")
-    a.move_l_imm_dn(str_addrs["cap_20"], 2)
+    a.move_l_imm_dn(str_addrs["cap_15"], 2)
     a.cmpi_w_dn(2, 0)
     a.beq_w("write_msg")
     a.move_l_imm_dn(str_addrs["cap_uncap"], 2)

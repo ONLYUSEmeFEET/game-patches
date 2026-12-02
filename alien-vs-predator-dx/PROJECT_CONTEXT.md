@@ -63,7 +63,7 @@ AVP's main 68000 executable is **gzip-compressed in ROM** and decompressed into 
 ## 5. Locked-In Feature Scope & `dx_flags` Bitmask (EEPROM Word `$01`)
 | Bit(s) | Flag Name | Feature |
 | :--- | :--- | :--- |
-| 0 | *(unused — cut)* | ~~Custom OP minimap~~ (removed per user playtest feedback) |
+| 0 | `OPT_INF_AMMO` | All 4 starting weapons unlocked + infinite weapon ammo (Marine & Predator; Medi-Comp stays finite) |
 | 1 | *(unused — cut)* | ~~Custom OP color map~~ (removed per user playtest feedback) |
 | 2 | `OPT_MAP_FIXED` | Built-in automap orientation (`0` = Rotating, `1` = Fixed North-Up) |
 | 3 | `OPT_FLOOR_COLORS` | Colored walls per floor (built-in automap + 3D corridor CRY tinting on load) |
@@ -74,7 +74,7 @@ AVP's main 68000 executable is **gzip-compressed in ROM** and decompressed into 
 | 8 | `OPT_ALIEN_KEEP_MAP` | *(Always ON — enforced `$01E0`)* Aliens retain explored automap layout on same-sublevel cocoon respawn |
 | 9 | `OPT_RANDOMIZER` | Softlock-proof seeded keycard & item randomizer (Xorshift16 + Tiered Forward-Fill) |
 | 10 | `OPT_ROGUELIKE` | Permadeath mode (wipes save slot checksum on death) |
-| 11–12 | `PERF_FRAME_CAP` | Frame-pacing (`00` Stock, `01` 15 FPS, `10` 20 FPS, `11` Uncapped) |
+| 11–12 | `PERF_FRAME_CAP` | Frame-pacing (`00` Stock 12 NTSC/12.5 PAL, `01` 10 FPS (`6`), `10` 15 FPS (`4`), `11` Uncapped (`2`)) |
 | 13 | *(unused — cut)* | ~~2×-wide wall columns~~ (requires custom GPU Blitter pass) |
 | 14 | `PERF_COMPACT_VIEW` | Compact "Turbo" 256-px 3D viewport (GPU `31..289` + OP `IWIDTH=64, XPOS=32` pure black bars, 20% less GPU & OP bus bandwidth) |
 | 15 | *(unused — cut)* | ~~Tighter draw distance~~ (removed per user playtest feedback) |
