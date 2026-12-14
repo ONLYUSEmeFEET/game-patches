@@ -1,50 +1,44 @@
 # Game Patches
 
-A collection of retro console ROM hacks, patches (`.bps` / `.ips`), build scripts, and documentation by **AJ Ryan (@ONLYUSEmeFEET)**.
+A collection of retro console ROM hacks, translations, and quality-of-life patches (`.bps` and `.ips`) created by **AJ Ryan ([ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET))**.
 
-> **Official Releases:** **[ROMhacking.net](https://www.romhacking.net/)** (along with this GitHub repository) is the **official place** where all of my patches are uploaded and maintained. Mirrors or re-uploads on third-party sites (such as ROMhack Plaza) are not maintained by me and may be outdated–please always grab the latest versions from ROMhacking.net or this repository!
->
-> **No ROMs are distributed in this repository.** All patches require your own legally obtained clean source ROM. Local ROMs are kept in a `.gitignore`d `roms/` folder.
+*Note: No ROMs are distributed in this repository. All patches require your own legally owned clean source ROM. Official releases live on [ROMhacking.net](https://www.romhacking.net/) and this GitHub repository.*
 
 ## Included Patches
 
-| Patch | System | Folder | Formats | Official Page |
+| Patch | System | Folder | Format | Official Page |
 | :--- | :--- | :--- | :--- | :--- |
-| **Alien vs. Predator DX v1.1** | Atari Jaguar | [`alien-vs-predator-dx/`](alien-vs-predator-dx/) | `.bps` | *Ready for Release* |
-| **Rampage: World Tour Unleashed 64 v1.1** | Nintendo 64 | [`rampage-n64-unleashed/`](rampage-n64-unleashed/) | `.bps` | *Ready for Release* |
-| **Godzilla: Domination! DX v1.0** | Game Boy Advance | [`godzilla-domination-dx/`](godzilla-domination-dx/) | `.bps` | *Ready for Release* |
-| **Gojira: Kaijuu Dairantou Advance (English) v1.0** | Game Boy Advance | [`gojira-advance-en/`](gojira-advance-en/) | `.bps` | *Ready for Release* |
-| **Tails Pocket Adventure v3.4** | Neo Geo Pocket Color | [`tails-pocket-adventure/`](tails-pocket-adventure/) | `.bps` | [ROMhacking.net](https://www.romhacking.net/hacks/10425/) |
-| **Rampage - World Tour Unleashed** | Game Boy Color | [`rampage-world-tour-unleashed/`](rampage-world-tour-unleashed/) | `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10378/) |
-| **Castlevania: Symphony of the Night Reborn v0.2** | Tiger Game.Com | [`castlevania-sotn-reborn/`](castlevania-sotn-reborn/) | `.bps`, `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10396/) |
-| **Sonic Jam Reborn v0.2** | Tiger Game.Com | [`sonic-jam-reborn/`](sonic-jam-reborn/) | `.bps`, `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10416/) |
-| **Ranger of Rage 2** | Sega Genesis / Mega Drive | [`ranger-of-rage-2/`](ranger-of-rage-2/) | `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/4107/) |
+| **Alien vs. Predator DX v1.1** | Atari Jaguar | [`alien-vs-predator-dx/`](alien-vs-predator-dx/README.md) | `.bps` | Ready for Release |
+| **Rampage: World Tour Unleashed 64 v1.1** | Nintendo 64 | [`rampage-n64-unleashed/`](rampage-n64-unleashed/README.md) | `.bps` | Ready for Release |
+| **Godzilla: Domination! DX v1.0** | Game Boy Advance | [`godzilla-domination-dx/`](godzilla-domination-dx/README.md) | `.bps` | Ready for Release |
+| **Gojira: Kaijuu Dairantou Advance (English) v1.0** | Game Boy Advance | [`gojira-advance-en/`](gojira-advance-en/README.md) | `.bps` | Ready for Release |
+| **Tails Pocket Adventure v3.4** | Neo Geo Pocket Color | [`tails-pocket-adventure/`](tails-pocket-adventure/README.md) | `.bps` | [ROMhacking.net](https://www.romhacking.net/hacks/10425/) |
+| **Rampage: World Tour Unleashed** | Game Boy Color | [`rampage-world-tour-unleashed/`](rampage-world-tour-unleashed/README.md) | `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10378/) |
+| **Castlevania: Symphony of the Night Reborn v0.2** | Tiger Game.Com | [`castlevania-sotn-reborn/`](castlevania-sotn-reborn/README.md) | `.bps`, `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10396/) |
+| **Sonic Jam Reborn v0.2** | Tiger Game.Com | [`sonic-jam-reborn/`](sonic-jam-reborn/README.md) | `.bps`, `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/10416/) |
+| **Ranger of Rage 2** | Sega Genesis / Mega Drive | [`ranger-of-rage-2/`](ranger-of-rage-2/README.md) | `.ips` | [ROMhacking.net](https://www.romhacking.net/hacks/4107/) |
 
-## Featured Screenshots – Alien vs. Predator DX v1.1
+## Featured Screenshots
 
-| Title Screen (`DX`) | Main-Menu `DX OPTIONS` |
+| Alien vs. Predator DX (Atari Jaguar) | Rampage: World Tour Unleashed 64 (N64) |
 | :---: | :---: |
-| ![Alien vs. Predator DX Title Screen](alien-vs-predator-dx/screenshots/title_screen.png) | ![Alien vs. Predator DX Options Menu](alien-vs-predator-dx/screenshots/dx_options_menu.png) |
+| ![Alien vs. Predator DX](alien-vs-predator-dx/screenshots/dx_options_menu.png) | ![Rampage World Tour Unleashed 64](rampage-n64-unleashed/screenshots/secret_level_cobalt_george.png) |
 
-## Featured Screenshots – Rampage: World Tour Unleashed 64 v1.1
-
-| Title Screen (`UNLEASHED`) | Secret Stage (`UNDERWORLD`) – Cobalt George + Cobalt HUD |
+| Godzilla: Domination! DX (GBA) | Tails Pocket Adventure (NGPC) |
 | :---: | :---: |
-| ![Rampage World Tour Unleashed 64 Title Screen](rampage-n64-unleashed/screenshots/title_screen.png) | ![Cobalt George in Underworld](rampage-n64-unleashed/screenshots/secret_level_cobalt_george.png) |
+| ![Godzilla Domination DX](godzilla-domination-dx/screenshots/battle_tokyo1_night.png) | ![Tails Pocket Adventure](tails-pocket-adventure/screenshots/sky_chase_tornado.png) |
 
-## Featured Screenshots – Godzilla: Domination! DX v1.0
-
-| Title Screen (`DX`) | Nighttime Tokyo (`Tokyo 1`) 4P Battle |
+| Castlevania: SotN Reborn (Game.Com) | Sonic Jam Reborn (Game.Com) |
 | :---: | :---: |
-| ![Godzilla Domination DX Title Screen](godzilla-domination-dx/screenshots/title_screen.png) | ![Nighttime Tokyo 1 4P Battle](godzilla-domination-dx/screenshots/battle_tokyo1_night.png) |
+| ![Castlevania SotN Reborn](castlevania-sotn-reborn/screenshots/alucard_castle.png) | ![Sonic Jam Reborn](sonic-jam-reborn/screenshots/title_screen.png) |
 
-## Featured Screenshots – Tails Pocket Adventure
-
-| Title Screen | Sky Chase (5-1) Tornado Swap |
+| Rampage: World Tour Unleashed (GBC) | Ranger of Rage 2 (Sega Genesis) |
 | :---: | :---: |
-| ![Tails Pocket Adventure Title Screen](tails-pocket-adventure/screenshots/title_screen.png) | ![Sky Chase Tornado Swap](tails-pocket-adventure/screenshots/sky_chase_tornado.png) |
+| ![Rampage World Tour Unleashed GBC](rampage-world-tour-unleashed/screenshots/options_custom.png) | ![Ranger of Rage 2](ranger-of-rage-2/screenshots/stage1_combat.png) |
 
 ## How to Apply Patches
-1. Place your clean source ROM in your local `roms/` folder (ignored by Git).
-2. Use **[Floating IPS (Flips)](https://www.romhacking.net/utilities/1040/)** or **[RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/)** to apply the `.bps` (recommended) or `.ips` patch to the matching clean source ROM.
-3. See each project folder's README for exact features, controls, credits, and verified checksums.
+
+1. Open the folder for the patch you want and download its `.bps` (recommended) or `.ips` file.
+2. Open an online patcher such as [RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/) or use [Floating IPS (Flips)](https://www.romhacking.net/utilities/1040/).
+3. Load the patch file and your clean source ROM, then save the patched output file.
+4. Read each folder's `README.md` for feature lists, controls, and emulator or flashcart notes.

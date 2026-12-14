@@ -1,11 +1,9 @@
-# Strict whitelist: only release patches, docs, shared patchkit, and Antigravity team files
+# Strict whitelist: only release patches, docs, and shared patchkit
 *
 !*/
 
 !/.gitignore
-!/AGENTS.md
 !*README*.md
-!**/PROJECT_CONTEXT.md
 !**/docs/
 !**/docs/*.md
 !**/screenshots/
@@ -15,24 +13,35 @@
 !*.ips
 !*.txt
 
-# Antigravity workspace skills
-!/.agents/
-!/.agents/**
-
 # Shared patch-agnostic build/verify engine
 !/tools/
 !/tools/patchkit/
 !/tools/patchkit/**
+!/tools/ghidra/
+!/tools/ghidra/**
+!/tools/emu/
+!/tools/emu/**
+
+# Scripted emulator RAM checks (JSON only; savestates/screenshots stay local)
+!**/qa/
+!**/qa/ramchecks/
+!**/qa/ramchecks/*.json
 
 # Clean source assembly & build scripts across all projects (no ripped art or ROMs)
 !**/build_patch.py
 !**/src/
 !**/src/**
 
-# Explicitly block ROMs, scratch work, ripped assets, and Python caches
+# Explicitly block local AI tooling, specs, ROMs, scratch work, ripped assets, and Python caches
+.agents/
+AGENTS.md
+GEMINI.md
+**/PROJECT_CONTEXT.md
+**/specs/
 roms/
 **/roms/
 **/work/
 **/sprite_sheets_to_mod/
 **/__pycache__/
 *.pyc
+.ghidra/

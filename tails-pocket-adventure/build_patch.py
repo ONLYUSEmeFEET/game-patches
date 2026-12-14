@@ -276,7 +276,7 @@ def main() -> int:
     print(format_checksums(src_bytes, dst_bytes, bps_info))
 
     for warning in check_version_sync(
-        VERSION, [PROJECT_DIR / "Tails Pocket Adventure-README.md", REPO_ROOT / "README.md"]
+        VERSION, [PROJECT_DIR / "README.md", REPO_ROOT / "README.md"]
     ):
         print(f"WARNING: {warning}")
     return 0
