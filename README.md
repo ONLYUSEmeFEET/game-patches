@@ -8,6 +8,7 @@ A collection of retro console ROM hacks, translations, and quality-of-life patch
 
 | Patch | System | Folder | Format | Official Page |
 | :--- | :--- | :--- | :--- | :--- |
+| **Alien Front Arcade v1.0** | Nokia N-Gage | [`alien-front-arcade/`](alien-front-arcade/README.md) | `.bps` | Ready for Release |
 | **Alien vs. Predator DX v1.1** | Atari Jaguar | [`alien-vs-predator-dx/`](alien-vs-predator-dx/README.md) | `.bps` | Ready for Release |
 | **Rampage: World Tour Unleashed 64 v1.1** | Nintendo 64 | [`rampage-n64-unleashed/`](rampage-n64-unleashed/README.md) | `.bps` | Ready for Release |
 | **Godzilla: Domination! DX v1.0** | Game Boy Advance | [`godzilla-domination-dx/`](godzilla-domination-dx/README.md) | `.bps` | Ready for Release |
@@ -20,21 +21,25 @@ A collection of retro console ROM hacks, translations, and quality-of-life patch
 
 ## Featured Screenshots
 
-| Alien vs. Predator DX (Atari Jaguar) | Rampage: World Tour Unleashed 64 (N64) |
+| Alien Front Arcade (Nokia N-Gage) | Alien vs. Predator DX (Atari Jaguar) |
 | :---: | :---: |
-| ![Alien vs. Predator DX](alien-vs-predator-dx/screenshots/dx_options_menu.png) | ![Rampage World Tour Unleashed 64](rampage-n64-unleashed/screenshots/secret_level_cobalt_george.png) |
+| ![Alien Front Arcade](alien-front-arcade/screenshots/title_screen.png) | ![Alien vs. Predator DX](alien-vs-predator-dx/screenshots/dx_options_menu.png) |
 
-| Godzilla: Domination! DX (GBA) | Tails Pocket Adventure (NGPC) |
+| Rampage: World Tour Unleashed 64 (N64) | Godzilla: Domination! DX (GBA) |
 | :---: | :---: |
-| ![Godzilla Domination DX](godzilla-domination-dx/screenshots/battle_tokyo1_night.png) | ![Tails Pocket Adventure](tails-pocket-adventure/screenshots/sky_chase_tornado.png) |
+| ![Rampage World Tour Unleashed 64](rampage-n64-unleashed/screenshots/secret_level_cobalt_george.png) | ![Godzilla Domination DX](godzilla-domination-dx/screenshots/battle_tokyo1_night.png) |
 
-| Castlevania: SotN Reborn (Game.Com) | Sonic Jam Reborn (Game.Com) |
+| Tails Pocket Adventure (NGPC) | Castlevania: SotN Reborn (Game.Com) |
 | :---: | :---: |
-| ![Castlevania SotN Reborn](castlevania-sotn-reborn/screenshots/alucard_castle.png) | ![Sonic Jam Reborn](sonic-jam-reborn/screenshots/title_screen.png) |
+| ![Tails Pocket Adventure](tails-pocket-adventure/screenshots/sky_chase_tornado.png) | ![Castlevania SotN Reborn](castlevania-sotn-reborn/screenshots/alucard_castle.png) |
 
-| Rampage: World Tour Unleashed (GBC) | Ranger of Rage 2 (Sega Genesis) |
+| Sonic Jam Reborn (Game.Com) | Rampage: World Tour Unleashed (GBC) |
 | :---: | :---: |
-| ![Rampage World Tour Unleashed GBC](rampage-world-tour-unleashed/screenshots/options_custom.png) | ![Ranger of Rage 2](ranger-of-rage-2/screenshots/stage1_combat.png) |
+| ![Sonic Jam Reborn](sonic-jam-reborn/screenshots/title_screen.png) | ![Rampage World Tour Unleashed GBC](rampage-world-tour-unleashed/screenshots/options_custom.png) |
+
+| Ranger of Rage 2 (Sega Genesis) | Alien Front Arcade Gameplay (Nokia N-Gage) |
+| :---: | :---: |
+| ![Ranger of Rage 2](ranger-of-rage-2/screenshots/stage1_combat.png) | ![Alien Front Arcade Gameplay](alien-front-arcade/screenshots/stage1_army_cave.png) |
 
 ## How to Apply Patches
 
