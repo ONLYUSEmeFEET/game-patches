@@ -2,6 +2,8 @@
 
 An ARMv4 ROM hack and restoration patch for the canceled Nokia N-Gage prototype **Alien Front** (Beta v0.5). It converts the unfinished campaign prototype into **Alien Front Arcade**, fixes the missing 3D Alien Hovercraft and broken tank wrecks, replaces 2D campaign enemy billboards with real 3D vehicles, seals arena wall seams and Army Base floor holes, and bakes in custom pixel fonts, splash art, Continue, Results, and Top 10 High Scores.
 
+*AI Disclosure: Developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.*
+
 <p align="center">
   <img src="screenshots/title_screen.png" alt="Alien Front Arcade Nokia N-Gage Title Screen (176x208)">
 </p>
@@ -58,4 +60,4 @@ No copyrighted game files are included. You must supply your own canonical Nokia
 
 For the ARMv4 code cave layout, hook addresses, CFL3 archive expansion details, and PC recompilation repository, see [docs/internals.md](docs/internals.md) and [ONLYUSEmeFEET/alien-front-ngaged](https://github.com/ONLYUSEmeFEET/alien-front-ngaged).
 
-Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET).
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET) with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.

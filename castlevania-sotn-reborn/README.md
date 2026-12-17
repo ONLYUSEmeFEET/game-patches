@@ -2,6 +2,8 @@
 
 A hardware-compatible restoration patch for the unreleased 1998 Tiger Game.Com prototype of *Castlevania: Symphony of the Night*. It restores full battery-backed Save Room saving, fixes movement and transformation controls, repairs boss and relic bugs, and cleans up dialogue typos natively on original hardware.
 
+*AI Disclosure: Developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.*
+
 <p align="center">
   <img src="screenshots/title_screen.png" alt="Castlevania Symphony of the Night Reborn Title Screen">
 </p>
@@ -45,4 +47,4 @@ For Sharp SM8521 NVRAM IDs, object slot allocator hooks, movement constants, and
 
 ---
 
-Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET). Tested on Cub Spiele.Com and Sharp SM8521 hardware.
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET) with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity. Tested on Cub Spiele.Com and Sharp SM8521 hardware.

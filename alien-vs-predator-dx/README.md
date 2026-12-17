@@ -2,6 +2,8 @@
 
 An enhanced version of the 1994 Atari Jaguar game *Alien vs. Predator*. It adds a native DX Options menu, single-button cycling, fixed automap and floor-tinted corridors, frame-rate and viewport options, and new replay modes.
 
+*AI Disclosure: Developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.*
+
 <p align="center">
   <img src="screenshots/title_screen.png" alt="Alien vs. Predator DX Title Screen">
 </p>
@@ -46,4 +48,4 @@ For 68000 assembly notes, 6 MiB flat ROM layout, Jaguar RSA boot header re-signi
 
 ---
 
-Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET). Tested on BigPEmu and original Atari Jaguar hardware.
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET) with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity. Tested on BigPEmu and original Atari Jaguar hardware.

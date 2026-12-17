@@ -2,6 +2,8 @@
 
 A collection of retro console ROM hacks, translations, and quality-of-life patches (`.bps` and `.ips`) created by **AJ Ryan ([ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET))**.
 
+*AI Disclosure: Patches released from late 2026 onward were developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity. Earlier pre-2026 hacks (such as Ranger of Rage 2) were made without AI assistance.*
+
 *Note: No ROMs are distributed in this repository. All patches require your own legally owned clean source ROM. Official releases live on [ROMhacking.net](https://www.romhacking.net/) and this GitHub repository.*
 
 ## Included Patches
@@ -47,3 +49,7 @@ A collection of retro console ROM hacks, translations, and quality-of-life patch
 2. Open an online patcher such as [RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/) or use [Floating IPS (Flips)](https://www.romhacking.net/utilities/1040/).
 3. Load the patch file and your clean source ROM, then save the patched output file.
 4. Read each folder's `README.md` for feature lists, controls, and emulator or flashcart notes.
+
+---
+
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET). Late-2026 patches were developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.

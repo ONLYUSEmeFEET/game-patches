@@ -2,6 +2,8 @@
 
 An expanded Game Boy Advance edition and full English localization of the Japanese *Gojira: Kaijuu Dairantou Advance*. It combines every regional version in English, expands the roster to 12 independent fighters with true mirror matches, adds a Nighttime Tokyo stage, and includes a DX Options menu.
 
+*AI Disclosure: Developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.*
+
 <p align="center">
   <img src="screenshots/title_screen.png" alt="Godzilla Domination DX Title Screen">
 </p>
@@ -55,4 +57,4 @@ For 8 MB ROM expansion notes, exact fighter HP and walk-speed values, 1-to-1 fra
 
 ---
 
-Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET). Original game by WayForward Technologies, Atari, Infogrames, and Toho Co., Ltd.
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET) with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity. Original game by WayForward Technologies, Atari, Infogrames, and Toho Co., Ltd.

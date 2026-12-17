@@ -2,6 +2,8 @@
 
 A pure English translation patch for the 2003 Japanese Game Boy Advance release *Gojira: Kaijuu Dairantou Advance*. It brings the full English script and UI onto the Japanese ROM while preserving 100% of its original *Godzilla: Tokyo S.O.S.* sprites, modes, and gameplay.
 
+*AI Disclosure: Developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.*
+
 <p align="center">
   <img src="screenshots/01_title_screen.png" alt="Gojira Advance English Title Screen">
 </p>
@@ -43,4 +45,4 @@ For ROM space layout, palette remapping notes, verified checksums, and build com
 
 ---
 
-Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET). Original game by WayForward Technologies, MTO, Infogrames, and Toho Co., Ltd.
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET) with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity. Original game by WayForward Technologies, MTO, Infogrames, and Toho Co., Ltd.

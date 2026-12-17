@@ -2,6 +2,8 @@
 
 A hardware-compatible overhaul patch for the 1998 Tiger Game.Com release of *Sonic Jam*. It makes movement and midair control dramatically snappier, gives Knuckles his full *Sonic 3 & Knuckles* bidirectional glide and sprites, relocates 53 stuck rings, and fixes bouncing scattered rings natively on original hardware.
 
+*AI Disclosure: Developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.*
+
 <p align="center">
   <img src="screenshots/title_screen.png" alt="Sonic Jam Reborn Title Screen">
 </p>
@@ -43,4 +45,4 @@ For complete Sharp SM8521 ROM offsets, dual-plane sprite encoding, Knuckles glid
 
 ---
 
-Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET). Tested on Cub Spiele.Com and Sharp SM8521 hardware.
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET) with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity. Tested on Cub Spiele.Com and Sharp SM8521 hardware.

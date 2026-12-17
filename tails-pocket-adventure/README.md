@@ -2,6 +2,8 @@
 
 A Neo Geo Pocket Color ROM hack of *Sonic The Hedgehog: Pocket Adventure* that makes Miles "Tails" Prower playable across Single Player mode. It adds balanced flight with fatigue mechanics, custom NGPC-style sprites, a new Tails title screen, full Special Stage conversion, and Sonic-and-Tails Tornado role swaps.
 
+*AI Disclosure: Developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.*
+
 <p align="center">
   <img src="screenshots/title_screen.png" alt="Tails Pocket Adventure Title Screen">
 </p>
@@ -43,4 +45,4 @@ For TLCS-900/H assembly hooks, WRAM addresses, Special Stage metasprite remappin
 
 ---
 
-Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET). Original game by SNK, Dimps, and Sega.
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET) with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity. Original game by SNK, Dimps, and Sega.

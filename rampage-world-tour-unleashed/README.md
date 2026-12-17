@@ -2,6 +2,8 @@
 
 An enhancement patch for the 1998 Game Boy Color release of *Rampage: World Tour*. It expands the Title Screen with new Difficulty settings, a Skip World Tour toggle, and a 134-city Stage Select so you can customize any run right from the start menu.
 
+*AI Disclosure: Developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.*
+
 <p align="center">
   <img src="screenshots/title_options.png" alt="Rampage World Tour Unleashed GBC Main Menu">
 </p>
@@ -37,4 +39,4 @@ For Game Boy SM83 assembly hooks, Bank 15 menu routines, WRAM layout, verified c
 
 ---
 
-Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET). Original game by Midway Games Inc. and Digital Eclipse (1998).
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET) with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity. Original game by Midway Games Inc. and Digital Eclipse (1998).

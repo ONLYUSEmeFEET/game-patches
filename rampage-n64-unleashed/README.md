@@ -2,6 +2,8 @@
 
 A Nintendo 64 quality-of-life edition of *Rampage: World Tour (USA)*. It replaces Controller Pak saving with cartridge SRAM so your Rumble Pak stays plugged in, skips all pak warning prompts, adds an Unleashed Options menu with 134-city select and damage controls, and expands each monster to 9 selectable colors.
 
+*AI Disclosure: Developed with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity.*
+
 <p align="center">
   <img src="screenshots/title_screen.png" alt="Rampage World Tour Unleashed 64 Title Screen">
 </p>
@@ -57,4 +59,4 @@ For MIPS R4300i assembly layout, PI DMA SRAM hooks, N64 Advanced Homebrew Header
 
 ---
 
-Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET). Original game by Midway Games Inc. and Saffire (1997).
+Created by [ONLYUSEmeFEET](https://github.com/ONLYUSEmeFEET) with AI assistance from Gemini 4 (Gemini 4 Neon) in Google Antigravity. Original game by Midway Games Inc. and Saffire (1997).
